@@ -77,7 +77,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 .day-num { font-family: var(--font-mono); font-size: 14px; font-weight: 500; }
 .cal-day.today .day-num { color: var(--accent); font-weight: 600; }
 
-/* Botón + grande */
 .day-add {
   width: 32px; height: 32px;
   border-radius: 50%;
@@ -225,7 +224,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     <p class="hint" id="header-hint">Pulsa el + en un día para añadir un concierto (hasta 5 por día). Luego pulsa el concierto para prepararlo.</p>
   </header>
 
-  <!-- CALENDARIO -->
   <section class="cal-wrap">
     <div class="cal-header">
       <div class="cal-nav">
@@ -241,7 +239,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     <div class="cal-grid" id="cal-grid"></div>
   </section>
 
-  <!-- SECCIÓN PREPARACIÓN -->
   <section class="prep-section" id="prep-section" hidden>
     <div class="prep-header">
       <div>
@@ -309,7 +306,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   <p class="sync" id="sync"></p>
 </main>
 
-<!-- Modal crear concierto -->
 <div class="modal-overlay" id="modal-create">
   <div class="modal">
     <h3 id="modal-create-title">Nuevo concierto</h3>
@@ -327,7 +323,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 (function () {
   'use strict';
 
-  var LS_KEY = 'alonso-conciertos-v5';
+  var LS_KEY = 'alonso-conciertos-v6';
   var MAX_PER_DAY = 5;
   var STATUS = [['leyendo','Leyendo'],['trabajando','Trabajando'],['casi','Casi lista'],['listo','Lista']];
   var MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -369,12 +365,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   function normalize(d) {
     var s = JSON.parse(JSON.stringify(d||{}));
     s.concerts = (s.concerts&&typeof s.concerts==='object')?s.concerts:{};
+    var clean = {};
     Object.keys(s.concerts).forEach(function(date){
-      // Validar que la clave sea una fecha válida
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { delete s.concerts[date]; return; }
-      var arr = Array.isArray(s.concerts[date])?s.concerts[date]:[s.concerts[date]];
-      s.concerts[date] = arr.map(normalizeConcert);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        var arr = Array.isArray(s.concerts[date])?s.concerts[date]:[s.concerts[date]];
+        clean[date] = arr.map(normalizeConcert);
+      }
     });
+    s.concerts = clean;
     return s;
   }
 
@@ -440,51 +438,55 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
     for (var i=0;i<startWeekday;i++) grid.append(h('div',{class:'cal-day empty'}));
 
-    for (var d=1;d<=daysInMonth;d++) {
-      var dateKey = year+'-'+pad(month+1)+'-'+pad(d);
-      var isToday = dateKey===todayStr;
-      var concerts = getConcerts(dateKey);
-      var classes = 'cal-day';
-      if (isToday) classes += ' today';
-
-      var top = h('div',{class:'day-top'},
-        h('div',{class:'day-num',text:String(d)}),
-        concerts.length<MAX_PER_DAY?h('button',{
-          class:'day-add',
-          text:'+',
-          title:'Añadir concierto el '+d+' de '+MONTHS[month],
-          'aria-label':'Añadir concierto el '+d+' de '+MONTHS[month],
-          onclick:function(e){e.stopPropagation();e.preventDefault();openCreateModal(dateKey);}
-        }):null
-      );
-
-      var chipsDiv = h('div',{class:'day-concerts'});
-      var sorted = concerts.slice().sort(function(a,b){return clockToMin(a.time)-clockToMin(b.time);});
-      sorted.forEach(function(c){
-        var isActive = activeConcert && activeConcert.id===c.id;
-        var chip = h('button',{
-          class:'day-concert-chip'+(isActive?' active':''),
-          text:'',
-          title:c.name+' · '+minToClock(clockToMin(c.time)),
-          onclick:function(e){e.stopPropagation();e.preventDefault();openPrep(c.id);}
-        });
-        chip.append(h('span',{class:'chip-time',text:minToClock(clockToMin(c.time))}));
-        chip.append(document.createTextNode(c.name));
-        chipsDiv.append(chip);
-      });
-
-      grid.append(h('div',{class:classes},top,chipsDiv));
+    // AQUÍ ESTABA EL BUG: usaba 'var' en el bucle. Ahora uso una función auxiliar
+    // para que cada día tenga su propia variable 'dateKey' independiente.
+    for (var d=1; d<=daysInMonth; d++) {
+      renderDayCell(grid, year, month, d, todayStr);
     }
+  }
+
+  // Función auxiliar: al ser una función, cada llamada tiene sus propias variables locales.
+  // Esto soluciona el bug del closure en el bucle.
+  function renderDayCell(grid, year, month, dayNum, todayStr) {
+    var dateKey = year + '-' + pad(month+1) + '-' + pad(dayNum);
+    var isToday = dateKey === todayStr;
+    var concerts = getConcerts(dateKey);
+    var classes = 'cal-day';
+    if (isToday) classes += ' today';
+
+    var top = h('div',{class:'day-top'},
+      h('div',{class:'day-num',text:String(dayNum)}),
+      concerts.length<MAX_PER_DAY ? h('button',{
+        class:'day-add',
+        text:'+',
+        title:'Añadir concierto el '+dayNum+' de '+MONTHS[month],
+        'aria-label':'Añadir concierto el '+dayNum+' de '+MONTHS[month],
+        onclick:function(e){ e.stopPropagation(); e.preventDefault(); openCreateModal(dateKey); }
+      }) : null
+    );
+
+    var chipsDiv = h('div',{class:'day-concerts'});
+    var sorted = concerts.slice().sort(function(a,b){ return clockToMin(a.time)-clockToMin(b.time); });
+    sorted.forEach(function(c){
+      var isActive = activeConcert && activeConcert.id===c.id;
+      var chip = h('button',{
+        class:'day-concert-chip'+(isActive?' active':''),
+        text:'',
+        title:c.name+' · '+minToClock(clockToMin(c.time)),
+        onclick:function(e){ e.stopPropagation(); e.preventDefault(); openPrep(c.id); }
+      });
+      chip.append(h('span',{class:'chip-time',text:minToClock(clockToMin(c.time))}));
+      chip.append(document.createTextNode(c.name));
+      chipsDiv.append(chip);
+    });
+
+    grid.append(h('div',{class:classes}, top, chipsDiv));
   }
 
   /* ===== MODAL CREAR ===== */
   var pendingDate = null;
   function openCreateModal(date) {
-    // Verificación de seguridad: la fecha debe ser válida
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      alert('Fecha no válida.');
-      return;
-    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { alert('Fecha no válida.'); return; }
     var concerts = getConcerts(date);
     if (concerts.length>=MAX_PER_DAY) { alert('Máximo '+MAX_PER_DAY+' conciertos por día.'); return; }
     pendingDate = date;
@@ -494,13 +496,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     $('modal-create-name').value='';
     $('modal-create-time').value='19:00';
     $('modal-create').classList.add('active');
-    setTimeout(function(){$('modal-create-name').focus();},50);
+    setTimeout(function(){ $('modal-create-name').focus(); }, 50);
   }
   function closeCreateModal() { $('modal-create').classList.remove('active'); pendingDate=null; }
   function saveCreateConcert() {
-    // Verificación de seguridad: pendingDate debe ser válido
     if (!pendingDate || !/^\d{4}-\d{2}-\d{2}$/.test(pendingDate)) {
-      alert('Error: no se ha seleccionado una fecha válida. Cierra y vuelve a intentarlo.');
+      alert('Error: fecha no válida.');
       closeCreateModal();
       return;
     }
@@ -508,15 +509,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     var time = $('modal-create-time').value||'19:00';
     if (!name) { $('modal-create-name').focus(); return; }
     if (!state.concerts[pendingDate]) state.concerts[pendingDate]=[];
-    var newC = normalizeConcert({name:name,time:time,pieces:[]});
+    var newC = normalizeConcert({name:name, time:time, pieces:[]});
     state.concerts[pendingDate].push(newC);
     var savedDate = pendingDate;
     persist();
     closeCreateModal();
-    renderCalendar();
-    // Asegurar que seguimos viendo el mes correcto
+    // Asegurar que vemos el mes correcto
     var d = parseISO(savedDate);
-    if (d) { calState.year = d.getFullYear(); calState.month = d.getMonth(); renderCalendar(); }
+    if (d) { calState.year = d.getFullYear(); calState.month = d.getMonth(); }
+    renderCalendar();
     openPrep(newC.id);
   }
 
@@ -562,7 +563,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     closePrep();
   }
 
-  /* Acciones obras */
   function byId(id) { var c=getActive(); if (!c) return null; for (var i=0;i<c.pieces.length;i++) if (c.pieces[i].id===id) return c.pieces[i]; return null; }
   function practice(id,delta) { var p=byId(id); if (!p) return; p.count=Math.max(0,p.count+delta); if (delta>0) p.last=today(); persist(); renderPrep(); }
   function setStatus(id,s) { var p=byId(id); if (!p) return; p.status=s; persist(); renderPrep(); }
@@ -694,7 +694,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
   /* Backup */
   function backupMsg(text){var box=$('backup-msg');box.textContent='';if(text)box.append(document.createTextNode(text));}
-  function exportText(){return JSON.stringify({app:'alonso-conciertos',version:5,exportedAt:new Date().toISOString(),state:state},null,2);}
+  function exportText(){return JSON.stringify({app:'alonso-conciertos',version:6,exportedAt:new Date().toISOString(),state:state},null,2);}
   $('copy-btn').addEventListener('click',function(){var txt=exportText();function showBox(msg){$('backup-text-wrap').hidden=false;var box=$('backup-text');box.value=txt;box.focus();box.select();backupMsg(msg);}var p=null;try{p=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):null;}catch(err){p=null;}if(!p){showBox('Selecciona todo el texto de la caja y cópialo con Ctrl+C.');return;}p.then(function(){backupMsg('Datos copiados.');}).catch(function(){showBox('No se pudo copiar. Selecciona todo el texto y cópialo con Ctrl+C.');});});
   $('paste-btn').addEventListener('click',function(){$('backup-text-wrap').hidden=false;$('backup-text').value='';$('backup-text').focus();backupMsg('Pega aquí la copia y pulsa «Restaurar desde texto».');});
   $('restore-text-btn').addEventListener('click',function(){var t=$('backup-text').value.trim();if(!t){backupMsg('Pega primero el texto.');return;}try{var data=JSON.parse(t);var raw=data&&data.state?data.state:data;if(!raw||typeof raw.concerts!=='object')throw new Error('formato');state=normalize(raw);persist();renderCalendar();if(activeConcert){var f=findConcert(activeConcert.id);if(f)openPrep(activeConcert.id);else closePrep();}backupMsg('Copia restaurada.');}catch(err){backupMsg('Copia no válida.');}});
