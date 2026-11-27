@@ -7,7 +7,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&family=Gloock&display=swap">
 <style>
-/* Layout: programa de mano. Cabecera con el nombre, franja de cifras, dos vistas (repertorio y programa) con filas tipo programa impreso. */
 :root {
   --bg: #EDEFF5;
   --surface: #F8F9FC;
@@ -106,8 +105,8 @@ h1 {
 .site-name:focus-visible { outline: none; border-bottom: 2px solid var(--accent); }
 header .hint { margin-top: 2px; }
 h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin: 0; }
 
-/* Concert details */
 .concert {
   display: flex;
   flex-wrap: wrap;
@@ -135,18 +134,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 }
 .field.grow { flex: 1 1 240px; }
 .field.grow input { width: 100%; }
-.countdown {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  padding: 8px 12px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
 
-/* Figures */
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -163,8 +151,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 .stat .value { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.15; margin-top: 4px; }
 .stat .sub { font-size: 13px; color: var(--muted); }
 
-/* Tabs */
-.tabs { display: flex; gap: 4px; margin-top: 28px; border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 4px; margin-top: 28px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .tab {
   font-family: var(--font-body);
   font-weight: 600;
@@ -174,13 +161,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   padding: 10px 14px;
   border-bottom: 3px solid transparent;
   margin-bottom: -1px;
+  cursor: pointer;
 }
 .tab[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
 .tab:hover { color: var(--fg); }
 
 .panel { padding-top: 22px; display: flex; flex-direction: column; gap: 18px; }
 
-/* Buttons */
 .btn {
   font: inherit;
   font-size: 14px;
@@ -201,7 +188,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 .btn-quiet:hover:not(:disabled) { color: var(--fg); border-color: var(--line); }
 .btn-danger { color: var(--accent); }
 
-/* Add form */
 .add {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -214,7 +200,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 }
 .add .field input { width: 100%; }
 
-/* Banner */
 .banner {
   display: flex;
   flex-wrap: wrap;
@@ -228,7 +213,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   color: var(--muted);
 }
 
-/* Filters */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   font: inherit;
@@ -244,7 +228,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 }
 .chip[aria-pressed="true"] { color: var(--accent-fg); background: var(--fg); border-color: var(--fg); }
 
-/* Pieces */
 .list { display: flex; flex-direction: column; gap: 12px; padding: 0; margin: 0; list-style: none; }
 .piece {
   border: 1px solid var(--line);
@@ -299,7 +282,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
 .empty { border: 1px dashed var(--line); border-radius: 8px; padding: 22px; color: var(--muted); text-align: center; }
 
-/* Programa de mano */
 .setup { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
 .programme { padding: 0; margin: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .slot { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
@@ -332,7 +314,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 .sync { margin-top: 20px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ========== CALENDARIO ========== */
+/* Calendario */
 .cal-wrap {
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -352,13 +334,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   font-weight: 400;
   font-size: 1.4rem;
   margin: 0;
-  text-wrap: balance;
 }
-.cal-nav {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
+.cal-nav { display: flex; gap: 6px; align-items: center; }
 .cal-nav .btn { min-height: 36px; }
 .cal-weekdays {
   display: grid;
@@ -398,6 +375,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 .cal-day:hover {
   border-color: var(--accent);
   background: var(--track);
+  transform: scale(1.02);
 }
 .cal-day:focus-visible {
   outline: 2px solid var(--accent);
@@ -411,41 +389,86 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 .cal-day.empty:hover {
   background: transparent;
   border-color: transparent;
+  transform: none;
 }
 .cal-day.today {
   border-color: var(--accent);
   border-width: 2px;
 }
+.cal-day.has-concert {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.cal-day.has-concert:hover {
+  filter: brightness(1.1);
+}
 .cal-day .day-num {
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 500;
-  color: var(--fg);
-}
-.cal-day .day-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-top: 4px;
 }
 .cal-day.today .day-num {
   color: var(--accent);
   font-weight: 600;
 }
+.cal-day.has-concert .day-num {
+  color: var(--accent-fg);
+  font-weight: 600;
+}
 .cal-day .day-preview {
-  font-size: 10px;
-  color: var(--muted);
+  font-size: 9px;
   margin-top: 3px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
   padding: 0 2px;
+  text-align: center;
+}
+.cal-day.has-concert .day-preview {
+  color: var(--accent-fg);
+  opacity: 0.9;
+}
+.cal-day .day-count {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  margin-top: 2px;
+  opacity: 0.7;
 }
 
-/* Modal calendario */
-.cal-modal-overlay {
+/* Vista de concierto */
+.concert-view {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 20px;
+}
+.concert-view-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.concert-view-header h2 {
+  font-size: 1.5rem;
+}
+.concert-view-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.concert-view-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Modal */
+.modal-overlay {
   display: none;
   position: fixed;
   inset: 0;
@@ -455,50 +478,26 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   align-items: center;
   padding: 20px;
 }
-.cal-modal-overlay.active { display: flex; }
-.cal-modal {
+.modal-overlay.active { display: flex; }
+.modal {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 24px;
   width: 100%;
-  max-width: 520px;
-  max-height: 85vh;
-  overflow-y: auto;
+  max-width: 480px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
-.cal-modal h3 {
+.modal h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.5rem;
-  margin: 0 0 6px;
+  font-size: 1.4rem;
+  margin: 0 0 16px;
 }
-.cal-modal .modal-date {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 16px;
-}
-.cal-modal textarea {
-  width: 100%;
-  min-height: 180px;
-  background: var(--bg);
-  color: var(--fg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px;
-  font: inherit;
-  font-size: 14px;
-  resize: vertical;
-  line-height: 1.5;
-}
-.cal-modal textarea:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.cal-modal-actions {
+.modal .field { margin-bottom: 12px; }
+.modal .field input { width: 100%; }
+.modal-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
   justify-content: flex-end;
   margin-top: 16px;
@@ -509,74 +508,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
 <main class="page">
   <header>
-    <div class="eyebrow">Programa de concierto</div>
+    <div class="eyebrow">Gestor de conciertos</div>
     <h1><input class="site-name" id="site-name" type="text" maxlength="60" autocomplete="off" placeholder="Nombre de tu página" aria-label="Nombre de la página"></h1>
     <p class="hint">Pulsa el título para cambiarle el nombre.</p>
-
-    <div class="concert">
-      <div class="field grow">
-        <label for="c-name">Concierto</label>
-        <input id="c-name" type="text" maxlength="80" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="c-date">Fecha</label>
-        <input id="c-date" type="date">
-      </div>
-      <div class="field">
-        <label for="c-time">Hora de inicio</label>
-        <input id="c-time" type="time">
-      </div>
-      <div class="countdown" id="countdown" hidden></div>
-    </div>
   </header>
 
-  <section class="stats" id="stats" aria-label="Resumen del concierto"></section>
-
   <nav class="tabs" aria-label="Vistas">
-    <a class="tab" id="tab-repertorio" href="#repertorio">Repertorio</a>
-    <a class="tab" id="tab-programa" href="#programa">Programa</a>
     <a class="tab" id="tab-calendario" href="#calendario">Calendario</a>
+    <a class="tab" id="tab-concierto" href="#concierto" style="display:none;">Concierto</a>
   </nav>
 
-  <section class="panel" id="panel-repertorio">
-    <form class="add" id="add-form" autocomplete="off">
-      <div class="field">
-        <label for="add-title">Obra</label>
-        <input id="add-title" type="text" maxlength="120" placeholder="Título" required>
-      </div>
-      <div class="field">
-        <label for="add-composer">Compositor</label>
-        <input id="add-composer" type="text" maxlength="80" placeholder="Compositor">
-      </div>
-      <div class="field">
-        <label for="add-min">Duración (min)</label>
-        <input id="add-min" type="number" min="0" max="240" step="1" value="5">
-      </div>
-      <div class="field">
-        <label for="add-goal">Objetivo de prácticas</label>
-        <input id="add-goal" type="number" min="1" max="999" step="1" value="20">
-      </div>
-      <button class="btn btn-primary" type="submit" id="add-btn">Añadir obra</button>
-    </form>
-
-    <div class="banner" id="ex-banner" hidden>
-      <span>Las obras con la etiqueta «Ejemplo» sirven para ver cómo funciona. Edítalas o quítalas.</span>
-      <button class="btn" type="button" id="ex-clear">Quitar ejemplos</button>
-    </div>
-
-    <div class="filters" id="filters" role="group" aria-label="Filtrar por estado"></div>
-    <ul class="list" id="rep-list"></ul>
-  </section>
-
-  <section class="panel" id="panel-programa" hidden>
-    <div class="setup" id="setup"></div>
-    <p class="hint">Arrastra una obra o usa las flechas ↑ ↓ para cambiar el orden.</p>
-    <ol class="programme" id="programme"></ol>
-    <div class="end" id="end"></div>
-    <div class="out" id="out"></div>
-  </section>
-
-  <section class="panel" id="panel-calendario" hidden>
+  <!-- Vista Calendario -->
+  <section class="panel" id="panel-calendario">
     <div class="cal-wrap">
       <div class="cal-header">
         <div class="cal-nav">
@@ -591,25 +534,89 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
       </div>
       <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendario"></div>
     </div>
-    <p class="hint">Pulsa un día para añadir o editar notas, tareas o ensayos.</p>
+    <p class="hint">Pulsa un día para crear o editar un concierto. Los días con concierto aparecen resaltados.</p>
+  </section>
+
+  <!-- Vista Concierto -->
+  <section class="panel" id="panel-concierto" hidden>
+    <div class="concert-view">
+      <div class="concert-view-header">
+        <div>
+          <h2 id="cv-name"></h2>
+          <div class="concert-view-date" id="cv-date"></div>
+        </div>
+        <div class="concert-view-actions">
+          <button class="btn btn-quiet" type="button" id="cv-back">← Volver al calendario</button>
+          <button class="btn btn-danger" type="button" id="cv-delete">Borrar concierto</button>
+        </div>
+      </div>
+
+      <div class="concert">
+        <div class="field grow">
+          <label for="cv-edit-name">Nombre del concierto</label>
+          <input id="cv-edit-name" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cv-edit-time">Hora de inicio</label>
+          <input id="cv-edit-time" type="time">
+        </div>
+      </div>
+
+      <section class="stats" id="cv-stats" aria-label="Resumen del concierto"></section>
+
+      <nav class="tabs" aria-label="Vistas del concierto" id="cv-tabs">
+        <a class="tab" id="cv-tab-repertorio" href="#cv-repertorio">Repertorio</a>
+        <a class="tab" id="cv-tab-programa" href="#cv-programa">Programa</a>
+      </nav>
+
+      <section class="panel" id="cv-panel-repertorio">
+        <form class="add" id="cv-add-form" autocomplete="off">
+          <div class="field">
+            <label for="cv-add-title">Obra</label>
+            <input id="cv-add-title" type="text" maxlength="120" placeholder="Título" required>
+          </div>
+          <div class="field">
+            <label for="cv-add-composer">Compositor</label>
+            <input id="cv-add-composer" type="text" maxlength="80" placeholder="Compositor">
+          </div>
+          <div class="field">
+            <label for="cv-add-min">Duración (min)</label>
+            <input id="cv-add-min" type="number" min="0" max="240" step="1" value="5">
+          </div>
+          <div class="field">
+            <label for="cv-add-goal">Objetivo de prácticas</label>
+            <input id="cv-add-goal" type="number" min="1" max="999" step="1" value="20">
+          </div>
+          <button class="btn btn-primary" type="submit" id="cv-add-btn">Añadir obra</button>
+        </form>
+
+        <div class="filters" id="cv-filters" role="group" aria-label="Filtrar por estado"></div>
+        <ul class="list" id="cv-rep-list"></ul>
+      </section>
+
+      <section class="panel" id="cv-panel-programa" hidden>
+        <div class="setup" id="cv-setup"></div>
+        <p class="hint">Arrastra una obra o usa las flechas ↑ ↓ para cambiar el orden.</p>
+        <ol class="programme" id="cv-programme"></ol>
+        <div class="end" id="cv-end"></div>
+        <div class="out" id="cv-out"></div>
+      </section>
+    </div>
   </section>
 
   <section class="backup" aria-labelledby="backup-title">
     <h2 id="backup-title">Copia de seguridad</h2>
-    <p>Tus datos se guardan solo en este navegador. Pulsa «Copiar datos» y pega el texto en un documento o en un correo para tener un respaldo. Para llevarlo a otro ordenador, abre esta página allí, pulsa «Pegar datos» y pega el texto.</p>
+    <p>Tus datos se guardan solo en este navegador. Pulsa «Copiar datos» y pega el texto en un documento o en un correo para tener un respaldo.</p>
     <div class="backup-actions">
-      <button class="btn" type="button" id="dl-btn" hidden>Descargar archivo</button>
       <button class="btn btn-primary" type="button" id="copy-btn">Copiar datos</button>
-      <button class="btn" type="button" id="restore-btn" hidden>Restaurar desde archivo</button>
       <button class="btn" type="button" id="paste-btn">Pegar datos</button>
-      <input id="restore-file" type="file" accept=".json,application/json" hidden>
     </div>
     <div id="backup-text-wrap" hidden>
       <div class="field">
         <label for="backup-text">Texto de la copia</label>
         <textarea id="backup-text" rows="6" spellcheck="false"></textarea>
       </div>
-      <div class="backup-actions"><button class="btn" type="button" id="restore-text-btn" hidden>Restaurar desde texto</button></div>
+      <div class="backup-actions"><button class="btn" type="button" id="restore-text-btn">Restaurar desde texto</button></div>
     </div>
     <div class="backup-msg" id="backup-msg" role="status" aria-live="polite"></div>
   </section>
@@ -617,16 +624,21 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   <p class="sync" id="sync" aria-live="polite"></p>
 </main>
 
-<!-- Modal calendario -->
-<div class="cal-modal-overlay" id="cal-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
-  <div class="cal-modal">
-    <h3 id="cal-modal-title">Editar día</h3>
-    <div class="modal-date" id="cal-modal-date"></div>
-    <textarea id="cal-modal-notes" placeholder="Escribe aquí las tareas, ensayos, notas o recordatorios para este día..."></textarea>
-    <div class="cal-modal-actions">
-      <button class="btn btn-danger" type="button" id="cal-modal-clear">Borrar notas</button>
-      <button class="btn" type="button" id="cal-modal-close">Cerrar</button>
-      <button class="btn btn-primary" type="button" id="cal-modal-save">Guardar</button>
+<!-- Modal crear concierto -->
+<div class="modal-overlay" id="modal-create" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modal-create-title">Nuevo concierto</h3>
+    <div class="field">
+      <label for="modal-create-name">Nombre del concierto</label>
+      <input id="modal-create-name" type="text" maxlength="80" autocomplete="off" placeholder="Ej: Concierto en el auditorio">
+    </div>
+    <div class="field">
+      <label for="modal-create-time">Hora de inicio</label>
+      <input id="modal-create-time" type="time" value="19:00">
+    </div>
+    <div class="modal-actions">
+      <button class="btn" type="button" id="modal-create-cancel">Cancelar</button>
+      <button class="btn btn-primary" type="button" id="modal-create-save">Crear concierto</button>
     </div>
   </div>
 </div>
@@ -635,7 +647,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 (function () {
   'use strict';
 
-  var LS_KEY = 'alonso-perdido-conciertos-v1';
+  var LS_KEY = 'alonso-conciertos-v2';
   var DEFAULT_SITE = 'Preparación de conciertos';
   var STATUS = [['leyendo', 'Leyendo'], ['trabajando', 'Trabajando'], ['casi', 'Casi lista'], ['listo', 'Lista']];
   var MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -648,7 +660,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   function pad(n) { return String(n).padStart(2, '0'); }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function today() { return iso(new Date()); }
-  function daysAgoISO(n) { var d = new Date(); d.setDate(d.getDate() - n); return iso(d); }
   function parseISO(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
@@ -676,26 +687,21 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     return 'Practicada hace ' + n + ' días';
   }
 
-  function seed() {
+  function seedConcert() {
     return {
-      siteName: DEFAULT_SITE,
-      name: 'Mi concierto',
-      date: '',
+      name: 'Nuevo concierto',
       time: '19:00',
       breakAfter: null,
       breakMin: 15,
-      pieces: [],
-      calendarNotes: {}
+      pieces: []
     };
   }
 
-  function normalize(d) {
-    var s = JSON.parse(JSON.stringify(d || {}));
-    s.siteName = typeof s.siteName === 'string' ? s.siteName : DEFAULT_SITE;
-    s.name = typeof s.name === 'string' ? s.name : 'Mi concierto';
-    s.date = typeof s.date === 'string' ? s.date : '';
-    s.time = /^\d{2}:\d{2}$/.test(s.time) ? s.time : '19:00';
-    s.pieces = (Array.isArray(s.pieces) ? s.pieces : []).map(function (p) {
+  function normalizeConcert(c) {
+    c = c || seedConcert();
+    c.name = typeof c.name === 'string' ? c.name : 'Nuevo concierto';
+    c.time = /^\d{2}:\d{2}$/.test(c.time) ? c.time : '19:00';
+    c.pieces = (Array.isArray(c.pieces) ? c.pieces : []).map(function (p) {
       return {
         id: String(p.id || uid()),
         title: String(p.title || 'Sin título'),
@@ -706,13 +712,29 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
         goal: Math.max(1, Math.floor(+p.goal || 20)),
         last: typeof p.last === 'string' ? p.last : '',
         notes: String(p.notes || ''),
-        inProgram: p.inProgram !== false,
-        example: !!p.example
+        inProgram: p.inProgram !== false
       };
     });
-    s.breakAfter = s.breakAfter ? String(s.breakAfter) : null;
-    s.breakMin = Math.max(0, +s.breakMin || 0);
-    s.calendarNotes = (s.calendarNotes && typeof s.calendarNotes === 'object') ? s.calendarNotes : {};
+    c.breakAfter = c.breakAfter ? String(c.breakAfter) : null;
+    c.breakMin = Math.max(0, +c.breakMin || 0);
+    return c;
+  }
+
+  function seed() {
+    return {
+      siteName: DEFAULT_SITE,
+      concerts: {}
+    };
+  }
+
+  function normalize(d) {
+    var s = JSON.parse(JSON.stringify(d || {}));
+    s.siteName = typeof s.siteName === 'string' ? s.siteName : DEFAULT_SITE;
+    s.concerts = (s.concerts && typeof s.concerts === 'object') ? s.concerts : {};
+    // Normalizar cada concierto
+    Object.keys(s.concerts).forEach(function (date) {
+      s.concerts[date] = normalizeConcert(s.concerts[date]);
+    });
     return s;
   }
 
@@ -725,10 +747,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   }
 
   var state = loadLocal() || normalize(seed());
-  var ui = { filter: 'todas', editing: null, confirm: null };
-  var calState = { year: new Date().getFullYear(), month: new Date().getMonth(), editingDate: null };
+  var calState = { year: new Date().getFullYear(), month: new Date().getMonth() };
+  var currentConcertDate = null;
+  var cvUI = { filter: 'todas', editing: null, confirm: null };
 
-  /* ---------- DOM helper ---------- */
   function $(id) { return document.getElementById(id); }
   function h(tag, props) {
     var e = document.createElement(tag);
@@ -756,135 +778,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     return e;
   }
 
-  /* ---------- Persistence ---------- */
-  var db = null, rev = 0, savedRev = 0, saveTimer = null, chain = Promise.resolve(), loadTimer = null;
-
   function setSync(msg) { $('sync').textContent = msg; }
 
   function persist() {
-    rev++;
     try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
-    if (!db) { setSync('Guardado en este navegador.'); return; }
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () {
-      var snap = JSON.parse(JSON.stringify(state));
-      var myRev = rev;
-      chain = chain
-        .then(function () { return db.doc('app/state').set(snap); })
-        .then(function () { savedRev = myRev; setSync('Guardado y sincronizado.'); })
-        .catch(function () { setSync('No se pudo sincronizar. Tus cambios siguen guardados en este navegador.'); });
-    }, 500);
+    setSync('Guardado en este navegador.');
   }
 
-  function subscribe() {
-    setSync('Conectando…');
-    loadTimer = setTimeout(function () { setSync('Todavía no se puede sincronizar. Muestro lo guardado en este navegador.'); }, 10000);
-    db.doc('app/state').onSnapshot(function (snap) {
-      clearTimeout(loadTimer);
-      if (rev !== savedRev) return;
-      if (snap.exists) {
-        state = normalize(snap.data());
-        syncHeader();
-        render();
-      }
-      setSync(snap.metadata && snap.metadata.fromCache ? 'Mostrando datos guardados. Sincronizando…' : 'Guardado y sincronizado.');
-    }, function () {
-      clearTimeout(loadTimer);
-      setSync('Sin sincronización. Tus cambios se guardan en este navegador.');
-    });
+  function getCurrentConcert() {
+    if (!currentConcertDate) return null;
+    return state.concerts[currentConcertDate] || null;
   }
 
-  /* ---------- Derived ---------- */
-  function programPieces() { return state.pieces.filter(function (p) { return p.inProgram; }); }
-  function breakActive() {
-    return !!state.breakAfter && programPieces().some(function (p) { return p.id === state.breakAfter; });
-  }
-
-  /* ---------- Actions ---------- */
-  function byId(id) { for (var i = 0; i < state.pieces.length; i++) if (state.pieces[i].id === id) return state.pieces[i]; return null; }
-
-  function practice(id, delta) {
-    var p = byId(id); if (!p) return;
-    p.count = Math.max(0, p.count + delta);
-    if (delta > 0) p.last = today();
-    persist(); render();
-  }
-  function setStatus(id, s) { var p = byId(id); if (!p) return; p.status = s; persist(); render(); }
-  function toggleProgram(id, on) {
-    var p = byId(id); if (!p) return;
-    p.inProgram = on;
-    if (!on && state.breakAfter === id) state.breakAfter = null;
-    persist(); render();
-  }
-  function removePiece(id) {
-    state.pieces = state.pieces.filter(function (p) { return p.id !== id; });
-    if (state.breakAfter === id) state.breakAfter = null;
-    ui.confirm = null; ui.editing = null;
-    persist(); render();
-  }
-  function moveIn(id, dir, pred) {
-    var idx = [];
-    state.pieces.forEach(function (p, i) { if (pred(p)) idx.push(i); });
-    var pos = -1;
-    for (var k = 0; k < idx.length; k++) if (state.pieces[idx[k]].id === id) pos = k;
-    var to = pos + dir;
-    if (pos < 0 || to < 0 || to >= idx.length) return;
-    var a = idx[pos], b = idx[to], t = state.pieces[a];
-    state.pieces[a] = state.pieces[b];
-    state.pieces[b] = t;
-    persist(); render();
-  }
-  function move(id, dir) { moveIn(id, dir, function (p) { return p.inProgram; }); }
-  function visible(p) { return ui.filter === 'todas' || p.status === ui.filter; }
-  function reorderTo(dragId, targetId) {
-    var idx = [];
-    state.pieces.forEach(function (p, i) { if (p.inProgram) idx.push(i); });
-    var list = idx.map(function (i) { return state.pieces[i]; });
-    var from = -1, to = -1;
-    list.forEach(function (p, i) { if (p.id === dragId) from = i; if (p.id === targetId) to = i; });
-    if (from < 0 || to < 0 || from === to) return;
-    var item = list.splice(from, 1)[0];
-    list.splice(to, 0, item);
-    idx.forEach(function (slot, k) { state.pieces[slot] = list[k]; });
-    persist(); render();
-  }
-
-  /* ---------- Calendario ---------- */
-  function getCalNote(dateKey) {
-    return state.calendarNotes[dateKey] || '';
-  }
-  function setCalNote(dateKey, text) {
-    var t = (text || '').trim();
-    if (t) state.calendarNotes[dateKey] = t;
-    else delete state.calendarNotes[dateKey];
-    persist();
-  }
-  function openCalModal(dateKey) {
-    calState.editingDate = dateKey;
-    var d = parseISO(dateKey);
-    var dayName = WEEKDAYS_SHORT[(d.getDay() + 6) % 7];
-    $('cal-modal-title').textContent = dayName + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()];
-    $('cal-modal-date').textContent = dateKey;
-    $('cal-modal-notes').value = getCalNote(dateKey);
-    $('cal-modal-overlay').classList.add('active');
-    setTimeout(function () { $('cal-modal-notes').focus(); }, 50);
-  }
-  function closeCalModal() {
-    $('cal-modal-overlay').classList.remove('active');
-    calState.editingDate = null;
-  }
-  function saveCalModal() {
-    if (!calState.editingDate) return;
-    setCalNote(calState.editingDate, $('cal-modal-notes').value);
-    closeCalModal();
-    renderCalendar();
-  }
-  function clearCalModal() {
-    if (!calState.editingDate) return;
-    setCalNote(calState.editingDate, '');
-    closeCalModal();
-    renderCalendar();
-  }
+  /* ========== CALENDARIO ========== */
   function renderCalendar() {
     var year = calState.year;
     var month = calState.month;
@@ -896,65 +802,203 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     var firstDay = new Date(year, month, 1);
     var lastDay = new Date(year, month + 1, 0);
     var daysInMonth = lastDay.getDate();
-    // Lunes = 0, Domingo = 6
     var startWeekday = (firstDay.getDay() + 6) % 7;
-
     var todayStr = today();
 
-    // Celdas vacías antes del día 1
     for (var i = 0; i < startWeekday; i++) {
       grid.append(h('div', { class: 'cal-day empty', role: 'gridcell' }));
     }
 
     for (var d = 1; d <= daysInMonth; d++) {
       var dateKey = year + '-' + pad(month + 1) + '-' + pad(d);
-      var note = getCalNote(dateKey);
       var isToday = dateKey === todayStr;
+      var concert = state.concerts[dateKey];
+      var hasConcert = !!concert;
 
       var classes = 'cal-day';
       if (isToday) classes += ' today';
+      if (hasConcert) classes += ' has-concert';
 
       var children = [h('div', { class: 'day-num', text: String(d) })];
-      if (note) {
-        children.push(h('div', { class: 'day-dot', 'aria-label': 'Tiene notas' }));
-        // Mostrar un pequeño preview (primera línea)
-        var preview = note.split('\n')[0].trim();
-        if (preview.length > 14) preview = preview.slice(0, 12) + '…';
-        if (preview) children.push(h('div', { class: 'day-preview', text: preview }));
+      if (hasConcert) {
+        var pieceCount = concert.pieces.length;
+        children.push(h('div', { class: 'day-preview', text: concert.name }));
+        children.push(h('div', { class: 'day-count', text: pieceCount + (pieceCount === 1 ? ' obra' : ' obras') }));
       }
 
       grid.append(h('div', {
         class: classes,
         role: 'button',
         tabindex: '0',
-        'aria-label': (isToday ? 'Hoy, ' : '') + d + ' de ' + MONTHS[month] + (note ? '. Tiene notas.' : ''),
+        'aria-label': (isToday ? 'Hoy, ' : '') + d + ' de ' + MONTHS[month] + (hasConcert ? '. Concierto: ' + concert.name : '. Sin concierto.'),
         'data-date': dateKey,
-        onclick: function (e) { openCalModal(e.currentTarget.getAttribute('data-date')); },
-        onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCalModal(e.currentTarget.getAttribute('data-date')); } }
+        onclick: function (e) { openDay(e.currentTarget.getAttribute('data-date')); },
+        onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDay(e.currentTarget.getAttribute('data-date')); } }
       }, children));
     }
   }
 
-  /* ---------- Rendering ---------- */
-  function bar(pct, good) {
+  function openDay(dateKey) {
+    if (state.concerts[dateKey]) {
+      // Ya existe concierto, abrirlo
+      openConcert(dateKey);
+    } else {
+      // No existe, mostrar modal para crear
+      openCreateModal(dateKey);
+    }
+  }
+
+  function openCreateModal(dateKey) {
+    var d = parseISO(dateKey);
+    var dayName = WEEKDAYS_SHORT[(d.getDay() + 6) % 7];
+    $('modal-create-title').textContent = 'Concierto el ' + dayName + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()];
+    $('modal-create-name').value = '';
+    $('modal-create-time').value = '19:00';
+    $('modal-create').dataset.date = dateKey;
+    $('modal-create').classList.add('active');
+    setTimeout(function () { $('modal-create-name').focus(); }, 50);
+  }
+
+  function closeCreateModal() {
+    $('modal-create').classList.remove('active');
+  }
+
+  function saveCreateConcert() {
+    var dateKey = $('modal-create').dataset.date;
+    var name = $('modal-create-name').value.trim();
+    var time = $('modal-create-time').value || '19:00';
+    if (!name) { $('modal-create-name').focus(); return; }
+    state.concerts[dateKey] = normalizeConcert({ name: name, time: time, pieces: [] });
+    persist();
+    closeCreateModal();
+    renderCalendar();
+    openConcert(dateKey);
+  }
+
+  /* ========== VISTA CONCIERTO ========== */
+  function openConcert(dateKey) {
+    currentConcertDate = dateKey;
+    var concert = state.concerts[dateKey];
+    if (!concert) return;
+
+    var d = parseISO(dateKey);
+    var dayName = WEEKDAYS_SHORT[(d.getDay() + 6) % 7];
+
+    $('cv-name').textContent = concert.name;
+    $('cv-date').textContent = dayName + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear();
+    $('cv-edit-name').value = concert.name;
+    $('cv-edit-time').value = concert.time;
+
+    $('tab-concierto').style.display = '';
+    $('tab-calendario').style.display = '';
+
+    location.hash = '#concierto';
+    route();
+  }
+
+  function closeConcert() {
+    currentConcertDate = null;
+    cvUI = { filter: 'todas', editing: null, confirm: null };
+    location.hash = '#calendario';
+    route();
+  }
+
+  function deleteConcert() {
+    if (!currentConcertDate) return;
+    if (!confirm('¿Seguro que quieres borrar este concierto y todas sus obras?')) return;
+    delete state.concerts[currentConcertDate];
+    persist();
+    closeConcert();
+    renderCalendar();
+  }
+
+  /* Acciones del concierto actual */
+  function cvById(id) {
+    var c = getCurrentConcert();
+    if (!c) return null;
+    for (var i = 0; i < c.pieces.length; i++) if (c.pieces[i].id === id) return c.pieces[i];
+    return null;
+  }
+
+  function cvPractice(id, delta) {
+    var p = cvById(id); if (!p) return;
+    p.count = Math.max(0, p.count + delta);
+    if (delta > 0) p.last = today();
+    persist(); renderConcert();
+  }
+  function cvSetStatus(id, s) { var p = cvById(id); if (!p) return; p.status = s; persist(); renderConcert(); }
+  function cvToggleProgram(id, on) {
+    var p = cvById(id); if (!p) return;
+    p.inProgram = on;
+    var c = getCurrentConcert();
+    if (c && !on && c.breakAfter === id) c.breakAfter = null;
+    persist(); renderConcert();
+  }
+  function cvRemovePiece(id) {
+    var c = getCurrentConcert(); if (!c) return;
+    c.pieces = c.pieces.filter(function (p) { return p.id !== id; });
+    if (c.breakAfter === id) c.breakAfter = null;
+    cvUI.confirm = null; cvUI.editing = null;
+    persist(); renderConcert();
+  }
+  function cvMoveIn(id, dir, pred) {
+    var c = getCurrentConcert(); if (!c) return;
+    var idx = [];
+    c.pieces.forEach(function (p, i) { if (pred(p)) idx.push(i); });
+    var pos = -1;
+    for (var k = 0; k < idx.length; k++) if (c.pieces[idx[k]].id === id) pos = k;
+    var to = pos + dir;
+    if (pos < 0 || to < 0 || to >= idx.length) return;
+    var a = idx[pos], b = idx[to], t = c.pieces[a];
+    c.pieces[a] = c.pieces[b];
+    c.pieces[b] = t;
+    persist(); renderConcert();
+  }
+  function cvMove(id, dir) { cvMoveIn(id, dir, function (p) { return p.inProgram; }); }
+  function cvVisible(p) { return cvUI.filter === 'todas' || p.status === cvUI.filter; }
+  function cvReorderTo(dragId, targetId) {
+    var c = getCurrentConcert(); if (!c) return;
+    var idx = [];
+    c.pieces.forEach(function (p, i) { if (p.inProgram) idx.push(i); });
+    var list = idx.map(function (i) { return c.pieces[i]; });
+    var from = -1, to = -1;
+    list.forEach(function (p, i) { if (p.id === dragId) from = i; if (p.id === targetId) to = i; });
+    if (from < 0 || to < 0 || from === to) return;
+    var item = list.splice(from, 1)[0];
+    list.splice(to, 0, item);
+    idx.forEach(function (slot, k) { c.pieces[slot] = list[k]; });
+    persist(); renderConcert();
+  }
+
+  /* Render concierto */
+  function cvBar(pct, good) {
     return h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(pct) },
       h('span', { class: 'fill' + (good ? ' good' : ''), style: 'width:' + Math.max(0, Math.min(100, pct)) + '%' }));
   }
-  function pill(status) { return h('span', { class: 'pill st-' + status, text: statusLabel(status) }); }
-  function field(label, id, input, cls) {
+  function cvPill(status) { return h('span', { class: 'pill st-' + status, text: statusLabel(status) }); }
+  function cvField(label, id, input, cls) {
     return h('div', { class: 'field' + (cls ? ' ' + cls : '') }, h('label', { for: id, text: label }), input);
   }
 
-  function renderStats() {
-    var prog = programPieces();
+  function cvBreakActive() {
+    var c = getCurrentConcert();
+    if (!c) return false;
+    return !!c.breakAfter && c.pieces.filter(function (p) { return p.inProgram; }).some(function (p) { return p.id === c.breakAfter; });
+  }
+
+  function renderCvStats() {
+    var c = getCurrentConcert();
+    var box = $('cv-stats'); box.textContent = '';
+    if (!c) return;
+
+    var prog = c.pieces.filter(function (p) { return p.inProgram; });
     var mins = prog.reduce(function (a, p) { return a + p.minutes; }, 0);
-    var total = mins + (breakActive() ? state.breakMin : 0);
+    var total = mins + (cvBreakActive() ? c.breakMin : 0);
     var ready = prog.length ? prog.reduce(function (a, p) { return a + Math.min(p.count / p.goal, 1); }, 0) / prog.length : 0;
     var listas = prog.filter(function (p) { return p.status === 'listo'; }).length;
-    var sessions = state.pieces.reduce(function (a, p) { return a + p.count; }, 0);
-    var end = minToClock(clockToMin(state.time) + total);
+    var sessions = c.pieces.reduce(function (a, p) { return a + p.count; }, 0);
+    var end = minToClock(clockToMin(c.time) + total);
 
-    var box = $('stats'); box.textContent = '';
     function stat(label, value, sub, extra) {
       return h('div', { class: 'stat' },
         h('div', { class: 'eyebrow', text: label }),
@@ -965,86 +1009,74 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     box.append(
       stat('Obras en programa', String(prog.length), listas + (listas === 1 ? ' lista' : ' listas')),
       stat('Duración', prog.length ? fmtDur(total) : '0 min', prog.length ? 'Termina a las ' + end : 'Añade obras al programa'),
-      stat('Preparación', Math.round(ready * 100) + '%', 'Prácticas sobre el objetivo', bar(ready * 100, ready >= 1)),
+      stat('Preparación', Math.round(ready * 100) + '%', 'Prácticas sobre el objetivo', cvBar(ready * 100, ready >= 1)),
       stat('Prácticas', String(sessions), 'Sesiones registradas')
     );
   }
 
-  function renderCountdown() {
-    var el = $('countdown');
-    var d = parseISO(state.date);
-    if (!d) { el.hidden = true; return; }
-    var n = dayDiff(d, parseISO(today()));
-    var txt;
-    if (n > 1) txt = 'Faltan ' + n + ' días';
-    else if (n === 1) txt = 'Es mañana';
-    else if (n === 0) txt = 'Es hoy';
-    else txt = 'Ya pasó';
-    el.textContent = txt;
-    el.hidden = false;
-  }
-
-  function renderFilters() {
-    var box = $('filters'); box.textContent = '';
+  function renderCvFilters() {
+    var c = getCurrentConcert();
+    var box = $('cv-filters'); box.textContent = '';
+    if (!c) return;
     var defs = [['todas', 'Todas']].concat(STATUS);
     defs.forEach(function (d) {
-      var n = d[0] === 'todas' ? state.pieces.length : state.pieces.filter(function (p) { return p.status === d[0]; }).length;
+      var n = d[0] === 'todas' ? c.pieces.length : c.pieces.filter(function (p) { return p.status === d[0]; }).length;
       box.append(h('button', {
-        class: 'chip', type: 'button', 'aria-pressed': ui.filter === d[0] ? 'true' : 'false',
+        class: 'chip', type: 'button', 'aria-pressed': cvUI.filter === d[0] ? 'true' : 'false',
         text: d[1] + ' (' + n + ')',
-        onclick: function () { ui.filter = d[0]; renderRep(); }
+        onclick: function () { cvUI.filter = d[0]; renderCvRep(); }
       }));
     });
   }
 
-  function pieceCard(p, i, n) {
-    if (ui.editing === p.id) return editCard(p);
+  function cvPieceCard(p, i, n) {
+    if (cvUI.editing === p.id) return cvEditCard(p);
     var pct = Math.min(p.count / p.goal, 1) * 100;
     var done = p.count >= p.goal;
 
-    var statusSel = h('select', { id: 'st-' + p.id, 'aria-label': 'Estado de ' + p.title, onchange: function (e) { setStatus(p.id, e.target.value); } },
+    var statusSel = h('select', { id: 'cv-st-' + p.id, 'aria-label': 'Estado de ' + p.title, onchange: function (e) { cvSetStatus(p.id, e.target.value); } },
       STATUS.map(function (s) { return h('option', { value: s[0], text: s[1], selected: s[0] === p.status }); }));
 
-    var del = ui.confirm === p.id
+    var del = cvUI.confirm === p.id
       ? h('span', { class: 'confirm' },
           h('span', { text: '¿Borrar esta obra?' }),
-          h('button', { class: 'btn btn-danger', type: 'button', text: 'Sí, borrar', onclick: function () { removePiece(p.id); } }),
-          h('button', { class: 'btn', type: 'button', text: 'No', onclick: function () { ui.confirm = null; renderRep(); } }))
-      : h('button', { class: 'btn btn-quiet', type: 'button', text: 'Borrar', onclick: function () { ui.confirm = p.id; renderRep(); } });
+          h('button', { class: 'btn btn-danger', type: 'button', text: 'Sí, borrar', onclick: function () { cvRemovePiece(p.id); } }),
+          h('button', { class: 'btn', type: 'button', text: 'No', onclick: function () { cvUI.confirm = null; renderCvRep(); } }))
+      : h('button', { class: 'btn btn-quiet', type: 'button', text: 'Borrar', onclick: function () { cvUI.confirm = p.id; renderCvRep(); } });
 
     return h('li', { class: 'piece' + (p.inProgram ? '' : ' off') },
       h('div', { class: 'piece-head' },
         h('div', null,
           h('h3', { class: 'piece-title', text: p.title }),
-          h('div', { class: 'piece-composer' }, p.composer || 'Compositor sin indicar', p.example ? h('span', null, ' · ', h('span', { class: 'eyebrow', text: 'Ejemplo' })) : null)),
+          h('div', { class: 'piece-composer' }, p.composer || 'Compositor sin indicar')),
         h('div', { class: 'piece-dur', text: p.minutes + ' min' })),
       h('div', { class: 'prog-row' },
-        pill(p.status),
+        cvPill(p.status),
         h('div', { class: 'prog-bar-wrap' },
-          bar(pct, done),
+          cvBar(pct, done),
           h('div', { class: 'prog-text', text: p.count + ' de ' + p.goal + ' prácticas · ' + lastLabel(p.last) }))),
       p.notes ? h('p', { class: 'piece-note', text: p.notes }) : null,
       h('div', { class: 'actions' },
-        h('button', { class: 'btn btn-primary', type: 'button', text: '+1 práctica', onclick: function () { practice(p.id, 1); } }),
-        h('button', { class: 'btn', type: 'button', text: '−1', 'aria-label': 'Quitar una práctica de ' + p.title, disabled: p.count === 0, onclick: function () { practice(p.id, -1); } }),
+        h('button', { class: 'btn btn-primary', type: 'button', text: '+1 práctica', onclick: function () { cvPractice(p.id, 1); } }),
+        h('button', { class: 'btn', type: 'button', text: '−1', 'aria-label': 'Quitar una práctica de ' + p.title, disabled: p.count === 0, onclick: function () { cvPractice(p.id, -1); } }),
         statusSel,
         h('label', { class: 'check' },
-          h('input', { type: 'checkbox', id: 'pg-' + p.id, checked: p.inProgram, onchange: function (e) { toggleProgram(p.id, e.target.checked); } }),
+          h('input', { type: 'checkbox', id: 'cv-pg-' + p.id, checked: p.inProgram, onchange: function (e) { cvToggleProgram(p.id, e.target.checked); } }),
           'En el programa'),
         h('span', { class: 'spacer' }),
-        h('button', { class: 'btn btn-quiet', type: 'button', text: '↑', 'aria-label': 'Subir ' + p.title, disabled: i === 0, onclick: function () { moveIn(p.id, -1, visible); } }),
-        h('button', { class: 'btn btn-quiet', type: 'button', text: '↓', 'aria-label': 'Bajar ' + p.title, disabled: i === n - 1, onclick: function () { moveIn(p.id, 1, visible); } }),
-        h('button', { class: 'btn btn-quiet', type: 'button', text: 'Editar', onclick: function () { ui.editing = p.id; ui.confirm = null; renderRep(); } }),
+        h('button', { class: 'btn btn-quiet', type: 'button', text: '↑', 'aria-label': 'Subir ' + p.title, disabled: i === 0, onclick: function () { cvMoveIn(p.id, -1, cvVisible); } }),
+        h('button', { class: 'btn btn-quiet', type: 'button', text: '↓', 'aria-label': 'Bajar ' + p.title, disabled: i === n - 1, onclick: function () { cvMoveIn(p.id, 1, cvVisible); } }),
+        h('button', { class: 'btn btn-quiet', type: 'button', text: 'Editar', onclick: function () { cvUI.editing = p.id; cvUI.confirm = null; renderCvRep(); } }),
         del));
   }
 
-  function editCard(p) {
-    var iT = h('input', { id: 'ed-title-' + p.id, type: 'text', maxLength: 120, value: p.title });
-    var iC = h('input', { id: 'ed-comp-' + p.id, type: 'text', maxLength: 80, value: p.composer });
-    var iM = h('input', { id: 'ed-min-' + p.id, type: 'number', min: 0, max: 240, step: 1, value: p.minutes });
-    var iG = h('input', { id: 'ed-goal-' + p.id, type: 'number', min: 1, max: 999, step: 1, value: p.goal });
-    var iN = h('input', { id: 'ed-count-' + p.id, type: 'number', min: 0, max: 9999, step: 1, value: p.count });
-    var iNotes = h('textarea', { id: 'ed-notes-' + p.id, rows: 3, maxLength: 400, value: p.notes });
+  function cvEditCard(p) {
+    var iT = h('input', { id: 'cv-ed-title-' + p.id, type: 'text', maxLength: 120, value: p.title });
+    var iC = h('input', { id: 'cv-ed-comp-' + p.id, type: 'text', maxLength: 80, value: p.composer });
+    var iM = h('input', { id: 'cv-ed-min-' + p.id, type: 'number', min: 0, max: 240, step: 1, value: p.minutes });
+    var iG = h('input', { id: 'cv-ed-goal-' + p.id, type: 'number', min: 1, max: 999, step: 1, value: p.goal });
+    var iN = h('input', { id: 'cv-ed-count-' + p.id, type: 'number', min: 0, max: 9999, step: 1, value: p.count });
+    var iNotes = h('textarea', { id: 'cv-ed-notes-' + p.id, rows: 3, maxLength: 400, value: p.notes });
     function save() {
       var t = iT.value.trim();
       if (!t) { iT.focus(); return; }
@@ -1054,29 +1086,32 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
       p.goal = Math.max(1, Math.round(+iG.value || 1));
       p.count = Math.max(0, Math.round(+iN.value || 0));
       p.notes = iNotes.value.trim();
-      p.example = false;
-      ui.editing = null;
-      persist(); render();
+      cvUI.editing = null;
+      persist(); renderConcert();
     }
     return h('li', { class: 'piece' },
       h('div', { class: 'edit' },
-        field('Obra', 'ed-title-' + p.id, iT, 'wide'),
-        field('Compositor', 'ed-comp-' + p.id, iC),
-        field('Duración (min)', 'ed-min-' + p.id, iM),
-        field('Objetivo de prácticas', 'ed-goal-' + p.id, iG),
-        field('Prácticas hechas', 'ed-count-' + p.id, iN),
-        field('Notas', 'ed-notes-' + p.id, iNotes, 'wide')),
+        cvField('Obra', 'cv-ed-title-' + p.id, iT, 'wide'),
+        cvField('Compositor', 'cv-ed-comp-' + p.id, iC),
+        cvField('Duración (min)', 'cv-ed-min-' + p.id, iM),
+        cvField('Objetivo de prácticas', 'cv-ed-goal-' + p.id, iG),
+        cvField('Prácticas hechas', 'cv-ed-count-' + p.id, iN),
+        cvField('Notas', 'cv-ed-notes-' + p.id, iNotes, 'wide')),
       h('div', { class: 'actions' },
         h('button', { class: 'btn btn-primary', type: 'button', text: 'Guardar', onclick: save }),
-        h('button', { class: 'btn', type: 'button', text: 'Cancelar', onclick: function () { ui.editing = null; renderRep(); } })));
+        h('button', { class: 'btn', type: 'button', text: 'Cancelar', onclick: function () { cvUI.editing = null; renderCvRep(); } })));
   }
 
-  function renderRep() {
-    renderFilters();
-    var list = $('rep-list'); list.textContent = '';
-    $('ex-banner').hidden = !state.pieces.some(function (p) { return p.example; });
-    var shown = state.pieces.filter(function (p) { return ui.filter === 'todas' || p.status === ui.filter; });
-    if (!state.pieces.length) {
+  function renderCvRep() {
+    var c = getCurrentConcert();
+    var list = $('cv-rep-list'); list.textContent = '';
+    if (!c) {
+      list.append(h('li', { class: 'empty', text: 'No hay concierto seleccionado.' }));
+      return;
+    }
+    renderCvFilters();
+    var shown = c.pieces.filter(function (p) { return cvUI.filter === 'todas' || p.status === cvUI.filter; });
+    if (!c.pieces.length) {
       list.append(h('li', { class: 'empty', text: 'Todavía no hay obras. Añade la primera con el formulario de arriba.' }));
       return;
     }
@@ -1084,25 +1119,29 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
       list.append(h('li', { class: 'empty', text: 'No hay obras con este estado.' }));
       return;
     }
-    shown.forEach(function (p, i) { list.append(pieceCard(p, i, shown.length)); });
+    shown.forEach(function (p, i) { list.append(cvPieceCard(p, i, shown.length)); });
   }
 
-  function renderProg() {
-    var prog = programPieces();
+  function renderCvProg() {
+    var c = getCurrentConcert();
+    var setup = $('cv-setup'); setup.textContent = '';
+    var ol = $('cv-programme'); ol.textContent = '';
+    var end = $('cv-end'); end.textContent = '';
+    var out = $('cv-out'); out.textContent = '';
 
-    /* Intermission controls */
-    var setup = $('setup'); setup.textContent = '';
-    var sel = h('select', { id: 'break-after', onchange: function (e) { state.breakAfter = e.target.value || null; persist(); render(); } },
-      h('option', { value: '', text: 'Sin pausa', selected: !breakActive() }),
-      prog.slice(0, -1).map(function (p) { return h('option', { value: p.id, text: 'Después de «' + p.title + '»', selected: breakActive() && state.breakAfter === p.id }); }));
-    var mn = h('input', { id: 'break-min', type: 'number', min: 0, max: 60, step: 1, value: state.breakMin, onchange: function (e) {
-      state.breakMin = Math.max(0, Math.min(60, Math.round(+e.target.value || 0))); persist(); render();
+    if (!c) return;
+
+    var prog = c.pieces.filter(function (p) { return p.inProgram; });
+
+    var sel = h('select', { id: 'cv-break-after', onchange: function (e) { c.breakAfter = e.target.value || null; persist(); renderConcert(); } },
+      h('option', { value: '', text: 'Sin pausa', selected: !cvBreakActive() }),
+      prog.slice(0, -1).map(function (p) { return h('option', { value: p.id, text: 'Después de «' + p.title + '»', selected: cvBreakActive() && c.breakAfter === p.id }); }));
+    var mn = h('input', { id: 'cv-break-min', type: 'number', min: 0, max: 60, step: 1, value: c.breakMin, onchange: function (e) {
+      c.breakMin = Math.max(0, Math.min(60, Math.round(+e.target.value || 0))); persist(); renderConcert();
     } });
-    setup.append(field('Pausa', 'break-after', sel, 'grow'), field('Minutos de pausa', 'break-min', mn));
+    setup.append(cvField('Pausa', 'cv-break-after', sel, 'grow'), cvField('Minutos de pausa', 'cv-break-min', mn));
 
-    /* Running order */
-    var ol = $('programme'); ol.textContent = '';
-    var clock = clockToMin(state.time);
+    var clock = clockToMin(c.time);
     if (!prog.length) {
       ol.style.borderTop = 'none';
       ol.append(h('li', { class: 'empty', text: 'El programa está vacío. Marca obras como «En el programa» desde el repertorio.' }));
@@ -1121,49 +1160,50 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
             h('span', { class: 'slot-dur', text: p.minutes + ' min' })),
           h('div', { class: 'slot-sub' },
             h('span', { text: p.composer || 'Compositor sin indicar' }),
-            pill(p.status),
+            cvPill(p.status),
             h('span', { class: 'mono', text: p.count + '/' + p.goal + ' prácticas' })),
-          bar(pct, p.count >= p.goal)),
+          cvBar(pct, p.count >= p.goal)),
         h('div', { class: 'slot-move' },
-          h('button', { class: 'btn', type: 'button', text: '↑', 'aria-label': 'Subir ' + p.title, disabled: i === 0, onclick: function () { move(p.id, -1); } }),
-          h('button', { class: 'btn', type: 'button', text: '↓', 'aria-label': 'Bajar ' + p.title, disabled: i === prog.length - 1, onclick: function () { move(p.id, 1); } }))));
+          h('button', { class: 'btn', type: 'button', text: '↑', 'aria-label': 'Subir ' + p.title, disabled: i === 0, onclick: function () { cvMove(p.id, -1); } }),
+          h('button', { class: 'btn', type: 'button', text: '↓', 'aria-label': 'Bajar ' + p.title, disabled: i === prog.length - 1, onclick: function () { cvMove(p.id, 1); } }))));
       clock += p.minutes;
-      if (breakActive() && state.breakAfter === p.id && state.breakMin > 0) {
+      if (cvBreakActive() && c.breakAfter === p.id && c.breakMin > 0) {
         ol.append(h('li', { class: 'slot pause' },
           h('div', { class: 'slot-time', text: minToClock(clock) }),
           h('div', { class: 'slot-main' },
             h('div', { class: 'slot-line' },
               h('span', { class: 'slot-title', text: 'Pausa' }),
               h('span', { class: 'leader', 'aria-hidden': 'true' }),
-              h('span', { class: 'slot-dur', text: state.breakMin + ' min' })))));
-        clock += state.breakMin;
+              h('span', { class: 'slot-dur', text: c.breakMin + ' min' })))));
+        clock += c.breakMin;
       }
     });
 
-    var end = $('end'); end.textContent = '';
     if (prog.length) {
-      var total = clock - clockToMin(state.time);
+      var total = clock - clockToMin(c.time);
       end.append(h('span', { text: 'Fin previsto ' + minToClock(clock) }), h('span', { text: fmtDur(total) + ' en total' }));
     }
 
-    /* Pieces left out */
-    var out = $('out'); out.textContent = '';
-    var left = state.pieces.filter(function (p) { return !p.inProgram; });
+    var left = c.pieces.filter(function (p) { return !p.inProgram; });
     if (left.length) {
       out.append(h('div', { class: 'eyebrow', text: 'Fuera del programa (' + left.length + ')' }));
       left.forEach(function (p) {
         out.append(h('div', { class: 'out-row' },
           h('span', null, h('strong', { text: p.title }), p.composer ? ' · ' + p.composer : ''),
-          h('button', { class: 'btn', type: 'button', text: 'Añadir al programa', onclick: function () { toggleProgram(p.id, true); } })));
+          h('button', { class: 'btn', type: 'button', text: 'Añadir al programa', onclick: function () { cvToggleProgram(p.id, true); } })));
       });
     }
   }
 
+  function renderConcert() {
+    var c = getCurrentConcert();
+    if (!c) return;
+    renderCvStats();
+    renderCvRep();
+    renderCvProg();
+  }
+
   function render() {
-    renderStats();
-    renderCountdown();
-    renderRep();
-    renderProg();
     renderCalendar();
   }
 
@@ -1171,67 +1211,86 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     document.title = (state.siteName || '').trim() || DEFAULT_SITE;
   }
 
-  function syncHeader() {
-    $('site-name').value = state.siteName;
-    updateTitle();
-    $('c-name').value = state.name;
-    $('c-date').value = state.date;
-    $('c-time').value = state.time;
-  }
-
-  /* ---------- Routing ---------- */
   function route() {
-    var view = 'repertorio';
-    if (location.hash === '#programa') view = 'programa';
-    else if (location.hash === '#calendario') view = 'calendario';
-    $('panel-repertorio').hidden = view !== 'repertorio';
-    $('panel-programa').hidden = view !== 'programa';
+    var view = 'calendario';
+    if (location.hash === '#concierto' && currentConcertDate) view = 'concierto';
     $('panel-calendario').hidden = view !== 'calendario';
-    ['repertorio', 'programa', 'calendario'].forEach(function (v) {
-      var t = $('tab-' + v);
-      if (v === view) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
-    });
-    if (view === 'calendario') renderCalendar();
+    $('panel-concierto').hidden = view !== 'concierto';
+    if (view === 'concierto') {
+      $('tab-concierto').setAttribute('aria-current', 'page');
+      $('tab-calendario').removeAttribute('aria-current');
+      renderConcert();
+    } else {
+      $('tab-calendario').setAttribute('aria-current', 'page');
+      $('tab-concierto').removeAttribute('aria-current');
+    }
   }
 
-  /* ---------- Wiring ---------- */
+  /* Wiring */
   $('site-name').addEventListener('input', function (e) { state.siteName = e.target.value; persist(); updateTitle(); });
-  $('c-name').addEventListener('input', function (e) { state.name = e.target.value; persist(); });
-  $('c-date').addEventListener('change', function (e) { state.date = e.target.value; persist(); renderCountdown(); });
-  $('c-time').addEventListener('change', function (e) { state.time = e.target.value || '19:00'; persist(); renderStats(); renderProg(); });
 
-  $('add-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var t = $('add-title').value.trim();
-    if (!t) { $('add-title').focus(); return; }
-    state.pieces.push({
-      id: uid(),
-      title: t,
-      composer: $('add-composer').value.trim(),
-      minutes: Math.max(0, Math.min(240, Math.round(+$('add-min').value || 0))),
-      status: 'leyendo',
-      count: 0,
-      goal: Math.max(1, Math.round(+$('add-goal').value || 20)),
-      last: '',
-      notes: '',
-      inProgram: true,
-      example: false
-    });
-    $('add-title').value = '';
-    $('add-composer').value = '';
-    persist(); render();
-    $('add-title').focus();
+  $('cal-prev').addEventListener('click', function () {
+    calState.month--;
+    if (calState.month < 0) { calState.month = 11; calState.year--; }
+    renderCalendar();
+  });
+  $('cal-next').addEventListener('click', function () {
+    calState.month++;
+    if (calState.month > 11) { calState.month = 0; calState.year++; }
+    renderCalendar();
+  });
+  $('cal-today').addEventListener('click', function () {
+    var t = new Date();
+    calState.year = t.getFullYear();
+    calState.month = t.getMonth();
+    renderCalendar();
   });
 
-  $('ex-clear').addEventListener('click', function () {
-    var ids = state.pieces.filter(function (p) { return p.example; }).map(function (p) { return p.id; });
-    state.pieces = state.pieces.filter(function (p) { return !p.example; });
-    if (ids.indexOf(state.breakAfter) !== -1) state.breakAfter = null;
-    persist(); render();
+  $('modal-create-cancel').addEventListener('click', closeCreateModal);
+  $('modal-create-save').addEventListener('click', saveCreateConcert);
+  $('modal-create').addEventListener('click', function (e) {
+    if (e.target === $('modal-create')) closeCreateModal();
+  });
+
+  $('cv-back').addEventListener('click', closeConcert);
+  $('cv-delete').addEventListener('click', deleteConcert);
+  $('cv-edit-name').addEventListener('input', function (e) {
+    var c = getCurrentConcert(); if (!c) return;
+    c.name = e.target.value;
+    $('cv-name').textContent = c.name;
+    persist(); renderCalendar();
+  });
+  $('cv-edit-time').addEventListener('change', function (e) {
+    var c = getCurrentConcert(); if (!c) return;
+    c.time = e.target.value || '19:00';
+    persist(); renderConcert();
+  });
+
+  $('cv-add-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = getCurrentConcert(); if (!c) return;
+    var t = $('cv-add-title').value.trim();
+    if (!t) { $('cv-add-title').focus(); return; }
+    c.pieces.push({
+      id: uid(),
+      title: t,
+      composer: $('cv-add-composer').value.trim(),
+      minutes: Math.max(0, Math.min(240, Math.round(+$('cv-add-min').value || 0))),
+      status: 'leyendo',
+      count: 0,
+      goal: Math.max(1, Math.round(+$('cv-add-goal').value || 20)),
+      last: '',
+      notes: '',
+      inProgram: true
+    });
+    $('cv-add-title').value = '';
+    $('cv-add-composer').value = '';
+    persist(); renderConcert();
+    $('cv-add-title').focus();
   });
 
   var dragId = null;
-  var progEl = $('programme');
+  var progEl = $('cv-programme');
   function clearMarks() {
     Array.prototype.forEach.call(progEl.querySelectorAll('.drop-target, .dragging'), function (el) {
       el.classList.remove('drop-target'); el.classList.remove('dragging');
@@ -1256,44 +1315,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     var li = rowOf(e), id = dragId;
     dragId = null;
     clearMarks();
-    if (li && id && li.getAttribute('data-id') !== id) reorderTo(id, li.getAttribute('data-id'));
+    if (li && id && li.getAttribute('data-id') !== id) cvReorderTo(id, li.getAttribute('data-id'));
   });
   progEl.addEventListener('dragend', function () { dragId = null; clearMarks(); });
 
   window.addEventListener('hashchange', route);
 
-  /* Calendario: botones */
-  $('cal-prev').addEventListener('click', function () {
-    calState.month--;
-    if (calState.month < 0) { calState.month = 11; calState.year--; }
-    renderCalendar();
-  });
-  $('cal-next').addEventListener('click', function () {
-    calState.month++;
-    if (calState.month > 11) { calState.month = 0; calState.year++; }
-    renderCalendar();
-  });
-  $('cal-today').addEventListener('click', function () {
-    var t = new Date();
-    calState.year = t.getFullYear();
-    calState.month = t.getMonth();
-    renderCalendar();
-  });
-
-  /* Modal calendario */
-  $('cal-modal-close').addEventListener('click', closeCalModal);
-  $('cal-modal-save').addEventListener('click', saveCalModal);
-  $('cal-modal-clear').addEventListener('click', clearCalModal);
-  $('cal-modal-overlay').addEventListener('click', function (e) {
-    if (e.target === $('cal-modal-overlay')) closeCalModal();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && $('cal-modal-overlay').classList.contains('active')) closeCalModal();
-  });
-
-  /* ---------- Backup ---------- */
-  var downloads = null;
-
+  /* Backup */
   function backupMsg(text, node) {
     var box = $('backup-msg');
     box.textContent = '';
@@ -1301,73 +1329,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     if (node) box.append(node);
   }
 
-  $('dl-btn').addEventListener('click', function () {
-    if (!downloads) return;
-    downloads.save({
-      filename: 'preparacion-de-conciertos-' + today() + '.json',
-      data: exportText()
-    }).then(function () {
-      backupMsg('Copia descargada. Guárdala en un sitio seguro.');
-    }).catch(function (err) {
-      var code = err && err.code;
-      if (code === 'declined') backupMsg('Descarga cancelada.');
-      else if (code === 'host_unavailable') backupMsg('Esta aplicación no puede guardar archivos. Abre la página en un navegador de ordenador.');
-      else backupMsg('No se pudo descargar la copia. Inténtalo de nuevo.');
-    });
-  });
-
-  $('restore-btn').addEventListener('click', function () { $('restore-file').click(); });
-
   function exportText() {
     return JSON.stringify({
-      app: 'alonso-perdido-conciertos',
-      version: 1,
+      app: 'alonso-conciertos',
+      version: 2,
       exportedAt: new Date().toISOString(),
       state: state
     }, null, 2);
   }
 
-  function offerRestore(text) {
-    var incoming;
-    try {
-      var data = JSON.parse(String(text));
-      var raw = data && data.state ? data.state : data;
-      if (!raw || !Array.isArray(raw.pieces)) throw new Error('formato');
-      incoming = normalize(raw);
-    } catch (err) {
-      backupMsg('Esto no parece una copia de esta página.');
-      return;
-    }
-    var n = incoming.pieces.length;
-    var actions = h('span', { class: 'backup-actions' },
-      h('button', { class: 'btn btn-primary', type: 'button', text: 'Reemplazar mis datos', onclick: function () {
-        state = incoming;
-        ui.editing = null; ui.confirm = null; ui.filter = 'todas';
-        $('backup-text-wrap').hidden = true;
-        $('backup-text').value = '';
-        syncHeader(); persist(); render();
-        backupMsg('Copia restaurada: ' + n + (n === 1 ? ' obra.' : ' obras.'));
-      } }),
-      h('button', { class: 'btn', type: 'button', text: 'Cancelar', onclick: function () { backupMsg('Restauración cancelada. No se ha cambiado nada.'); } }));
-    backupMsg('La copia tiene ' + n + (n === 1 ? ' obra' : ' obras') + '. Al restaurarla se sustituyen los datos actuales. ', actions);
-  }
-
-  $('restore-file').addEventListener('change', function (e) {
-    var file = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) { backupMsg('El archivo es demasiado grande para ser una copia de esta página.'); return; }
-    var reader = new FileReader();
-    reader.onerror = function () { backupMsg('No se pudo leer el archivo.'); };
-    reader.onload = function () { offerRestore(reader.result); };
-    reader.readAsText(file);
-  });
-
   $('copy-btn').addEventListener('click', function () {
     var txt = exportText();
     function showBox(msg) {
       $('backup-text-wrap').hidden = false;
-      $('restore-text-btn').hidden = true;
       var box = $('backup-text');
       box.value = txt;
       box.focus();
@@ -1376,7 +1350,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     }
     var p = null;
     try { p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : null; } catch (err) { p = null; }
-    if (!p) { showBox('Selecciona todo el texto de la caja y cópialo con Ctrl+C. Pégalo en un documento o en un correo para guardarlo.'); return; }
+    if (!p) { showBox('Selecciona todo el texto de la caja y cópialo con Ctrl+C.'); return; }
     p.then(function () {
       backupMsg('Datos copiados. Pégalos en un documento o en un correo para guardarlos.');
     }).catch(function () {
@@ -1386,7 +1360,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
   $('paste-btn').addEventListener('click', function () {
     $('backup-text-wrap').hidden = false;
-    $('restore-text-btn').hidden = false;
     $('backup-text').value = '';
     $('backup-text').focus();
     backupMsg('Pega aquí la copia y pulsa «Restaurar desde texto».');
@@ -1395,26 +1368,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   $('restore-text-btn').addEventListener('click', function () {
     var t = $('backup-text').value.trim();
     if (!t) { backupMsg('Pega primero el texto de la copia.'); return; }
-    offerRestore(t);
+    try {
+      var data = JSON.parse(t);
+      var raw = data && data.state ? data.state : data;
+      if (!raw || typeof raw.concerts !== 'object') throw new Error('formato');
+      state = normalize(raw);
+      persist();
+      render();
+      backupMsg('Copia restaurada correctamente.');
+    } catch (err) {
+      backupMsg('Esto no parece una copia válida.');
+    }
   });
 
-  /* ---------- Start ---------- */
-  syncHeader();
+  /* Start */
+  updateTitle();
   render();
   route();
   setSync('Guardado en este navegador.');
-
-  try {
-    if (window.claude && typeof window.claude.use === 'function') {
-      window.claude.use('downloads').then(function (d) {
-        if (d) { downloads = d; $('dl-btn').hidden = false; }
-        else backupMsg('La descarga de archivos no está disponible en esta vista. Usa «Copiar datos» y «Pegar datos».');
-      }).catch(function () {});
-      window.claude.use('db').then(function (d) {
-        if (d) { db = d; subscribe(); }
-      }).catch(function () {});
-    }
-  } catch (e) {}
 })();
 </script>
 
