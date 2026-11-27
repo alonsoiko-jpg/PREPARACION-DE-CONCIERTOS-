@@ -331,6 +331,178 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 #backup-text { font-family: var(--font-mono); font-size: 12px; }
 .sync { margin-top: 20px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ========== CALENDARIO ========== */
+.cal-wrap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 18px;
+}
+.cal-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.cal-header h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  margin: 0;
+  text-wrap: balance;
+}
+.cal-nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.cal-nav .btn { min-height: 36px; }
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.cal-weekdays div {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 0;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px 4px;
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  min-height: 60px;
+  position: relative;
+}
+.cal-day:hover {
+  border-color: var(--accent);
+  background: var(--track);
+}
+.cal-day:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cal-day.empty {
+  background: transparent;
+  cursor: default;
+  border-color: transparent;
+}
+.cal-day.empty:hover {
+  background: transparent;
+  border-color: transparent;
+}
+.cal-day.today {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+.cal-day .day-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg);
+}
+.cal-day .day-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 4px;
+}
+.cal-day.today .day-num {
+  color: var(--accent);
+  font-weight: 600;
+}
+.cal-day .day-preview {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  padding: 0 2px;
+}
+
+/* Modal calendario */
+.cal-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.cal-modal-overlay.active { display: flex; }
+.cal-modal {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.cal-modal h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin: 0 0 6px;
+}
+.cal-modal .modal-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.cal-modal textarea {
+  width: 100%;
+  min-height: 180px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.cal-modal textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cal-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
 </style>
 </head>
 <body>
@@ -363,6 +535,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   <nav class="tabs" aria-label="Vistas">
     <a class="tab" id="tab-repertorio" href="#repertorio">Repertorio</a>
     <a class="tab" id="tab-programa" href="#programa">Programa</a>
+    <a class="tab" id="tab-calendario" href="#calendario">Calendario</a>
   </nav>
 
   <section class="panel" id="panel-repertorio">
@@ -403,6 +576,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     <div class="out" id="out"></div>
   </section>
 
+  <section class="panel" id="panel-calendario" hidden>
+    <div class="cal-wrap">
+      <div class="cal-header">
+        <div class="cal-nav">
+          <button class="btn" type="button" id="cal-prev" aria-label="Mes anterior">◀</button>
+          <button class="btn btn-quiet" type="button" id="cal-today">Hoy</button>
+          <button class="btn" type="button" id="cal-next" aria-label="Mes siguiente">▶</button>
+        </div>
+        <h3 id="cal-month-year"></h3>
+      </div>
+      <div class="cal-weekdays" aria-hidden="true">
+        <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+      </div>
+      <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendario"></div>
+    </div>
+    <p class="hint">Pulsa un día para añadir o editar notas, tareas o ensayos.</p>
+  </section>
+
   <section class="backup" aria-labelledby="backup-title">
     <h2 id="backup-title">Copia de seguridad</h2>
     <p>Tus datos se guardan solo en este navegador. Pulsa «Copiar datos» y pega el texto en un documento o en un correo para tener un respaldo. Para llevarlo a otro ordenador, abre esta página allí, pulsa «Pegar datos» y pega el texto.</p>
@@ -426,6 +617,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   <p class="sync" id="sync" aria-live="polite"></p>
 </main>
 
+<!-- Modal calendario -->
+<div class="cal-modal-overlay" id="cal-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+  <div class="cal-modal">
+    <h3 id="cal-modal-title">Editar día</h3>
+    <div class="modal-date" id="cal-modal-date"></div>
+    <textarea id="cal-modal-notes" placeholder="Escribe aquí las tareas, ensayos, notas o recordatorios para este día..."></textarea>
+    <div class="cal-modal-actions">
+      <button class="btn btn-danger" type="button" id="cal-modal-clear">Borrar notas</button>
+      <button class="btn" type="button" id="cal-modal-close">Cerrar</button>
+      <button class="btn btn-primary" type="button" id="cal-modal-save">Guardar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -433,6 +638,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   var LS_KEY = 'alonso-perdido-conciertos-v1';
   var DEFAULT_SITE = 'Preparación de conciertos';
   var STATUS = [['leyendo', 'Leyendo'], ['trabajando', 'Trabajando'], ['casi', 'Casi lista'], ['listo', 'Lista']];
+  var MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  var WEEKDAYS_SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
   function statusLabel(s) {
     for (var i = 0; i < STATUS.length; i++) if (STATUS[i][0] === s) return STATUS[i][1];
@@ -477,7 +684,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
       time: '19:00',
       breakAfter: null,
       breakMin: 15,
-      pieces: []
+      pieces: [],
+      calendarNotes: {}
     };
   }
 
@@ -504,6 +712,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     });
     s.breakAfter = s.breakAfter ? String(s.breakAfter) : null;
     s.breakMin = Math.max(0, +s.breakMin || 0);
+    s.calendarNotes = (s.calendarNotes && typeof s.calendarNotes === 'object') ? s.calendarNotes : {};
     return s;
   }
 
@@ -517,6 +726,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
   var state = loadLocal() || normalize(seed());
   var ui = { filter: 'todas', editing: null, confirm: null };
+  var calState = { year: new Date().getFullYear(), month: new Date().getMonth(), editingDate: null };
 
   /* ---------- DOM helper ---------- */
   function $(id) { return document.getElementById(id); }
@@ -637,6 +847,92 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     list.splice(to, 0, item);
     idx.forEach(function (slot, k) { state.pieces[slot] = list[k]; });
     persist(); render();
+  }
+
+  /* ---------- Calendario ---------- */
+  function getCalNote(dateKey) {
+    return state.calendarNotes[dateKey] || '';
+  }
+  function setCalNote(dateKey, text) {
+    var t = (text || '').trim();
+    if (t) state.calendarNotes[dateKey] = t;
+    else delete state.calendarNotes[dateKey];
+    persist();
+  }
+  function openCalModal(dateKey) {
+    calState.editingDate = dateKey;
+    var d = parseISO(dateKey);
+    var dayName = WEEKDAYS_SHORT[(d.getDay() + 6) % 7];
+    $('cal-modal-title').textContent = dayName + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()];
+    $('cal-modal-date').textContent = dateKey;
+    $('cal-modal-notes').value = getCalNote(dateKey);
+    $('cal-modal-overlay').classList.add('active');
+    setTimeout(function () { $('cal-modal-notes').focus(); }, 50);
+  }
+  function closeCalModal() {
+    $('cal-modal-overlay').classList.remove('active');
+    calState.editingDate = null;
+  }
+  function saveCalModal() {
+    if (!calState.editingDate) return;
+    setCalNote(calState.editingDate, $('cal-modal-notes').value);
+    closeCalModal();
+    renderCalendar();
+  }
+  function clearCalModal() {
+    if (!calState.editingDate) return;
+    setCalNote(calState.editingDate, '');
+    closeCalModal();
+    renderCalendar();
+  }
+  function renderCalendar() {
+    var year = calState.year;
+    var month = calState.month;
+    $('cal-month-year').textContent = MONTHS[month] + ' ' + year;
+
+    var grid = $('cal-grid');
+    grid.textContent = '';
+
+    var firstDay = new Date(year, month, 1);
+    var lastDay = new Date(year, month + 1, 0);
+    var daysInMonth = lastDay.getDate();
+    // Lunes = 0, Domingo = 6
+    var startWeekday = (firstDay.getDay() + 6) % 7;
+
+    var todayStr = today();
+
+    // Celdas vacías antes del día 1
+    for (var i = 0; i < startWeekday; i++) {
+      grid.append(h('div', { class: 'cal-day empty', role: 'gridcell' }));
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dateKey = year + '-' + pad(month + 1) + '-' + pad(d);
+      var note = getCalNote(dateKey);
+      var isToday = dateKey === todayStr;
+
+      var classes = 'cal-day';
+      if (isToday) classes += ' today';
+
+      var children = [h('div', { class: 'day-num', text: String(d) })];
+      if (note) {
+        children.push(h('div', { class: 'day-dot', 'aria-label': 'Tiene notas' }));
+        // Mostrar un pequeño preview (primera línea)
+        var preview = note.split('\n')[0].trim();
+        if (preview.length > 14) preview = preview.slice(0, 12) + '…';
+        if (preview) children.push(h('div', { class: 'day-preview', text: preview }));
+      }
+
+      grid.append(h('div', {
+        class: classes,
+        role: 'button',
+        tabindex: '0',
+        'aria-label': (isToday ? 'Hoy, ' : '') + d + ' de ' + MONTHS[month] + (note ? '. Tiene notas.' : ''),
+        'data-date': dateKey,
+        onclick: function (e) { openCalModal(e.currentTarget.getAttribute('data-date')); },
+        onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCalModal(e.currentTarget.getAttribute('data-date')); } }
+      }, children));
+    }
   }
 
   /* ---------- Rendering ---------- */
@@ -868,6 +1164,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     renderCountdown();
     renderRep();
     renderProg();
+    renderCalendar();
   }
 
   function updateTitle() {
@@ -884,13 +1181,17 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
   /* ---------- Routing ---------- */
   function route() {
-    var view = location.hash === '#programa' ? 'programa' : 'repertorio';
+    var view = 'repertorio';
+    if (location.hash === '#programa') view = 'programa';
+    else if (location.hash === '#calendario') view = 'calendario';
     $('panel-repertorio').hidden = view !== 'repertorio';
     $('panel-programa').hidden = view !== 'programa';
-    ['repertorio', 'programa'].forEach(function (v) {
+    $('panel-calendario').hidden = view !== 'calendario';
+    ['repertorio', 'programa', 'calendario'].forEach(function (v) {
       var t = $('tab-' + v);
       if (v === view) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
+    if (view === 'calendario') renderCalendar();
   }
 
   /* ---------- Wiring ---------- */
@@ -960,6 +1261,35 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   progEl.addEventListener('dragend', function () { dragId = null; clearMarks(); });
 
   window.addEventListener('hashchange', route);
+
+  /* Calendario: botones */
+  $('cal-prev').addEventListener('click', function () {
+    calState.month--;
+    if (calState.month < 0) { calState.month = 11; calState.year--; }
+    renderCalendar();
+  });
+  $('cal-next').addEventListener('click', function () {
+    calState.month++;
+    if (calState.month > 11) { calState.month = 0; calState.year++; }
+    renderCalendar();
+  });
+  $('cal-today').addEventListener('click', function () {
+    var t = new Date();
+    calState.year = t.getFullYear();
+    calState.month = t.getMonth();
+    renderCalendar();
+  });
+
+  /* Modal calendario */
+  $('cal-modal-close').addEventListener('click', closeCalModal);
+  $('cal-modal-save').addEventListener('click', saveCalModal);
+  $('cal-modal-clear').addEventListener('click', clearCalModal);
+  $('cal-modal-overlay').addEventListener('click', function (e) {
+    if (e.target === $('cal-modal-overlay')) closeCalModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('cal-modal-overlay').classList.contains('active')) closeCalModal();
+  });
 
   /* ---------- Backup ---------- */
   var downloads = null;
