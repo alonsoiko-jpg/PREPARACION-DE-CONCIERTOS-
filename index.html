@@ -87,23 +87,15 @@ h1 {
   margin: 6px 0 0;
   text-wrap: balance;
 }
-.site-name {
+h1 .title-text {
   display: block;
   width: 100%;
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  background: transparent;
-  border: 0;
   border-bottom: 2px dotted transparent;
-  border-radius: 0;
   padding: 0 0 4px;
   min-height: 0;
 }
-.site-name::placeholder { color: var(--muted); }
-.site-name:hover { border-bottom-color: var(--line); }
-.site-name:focus-visible { outline: none; border-bottom: 2px solid var(--accent); }
-header .hint { margin-top: 2px; }
+h1 .title-text:hover { border-bottom-color: var(--line); }
+header .hint { margin-top: 2px; font-size: 14px; color: var(--muted); }
 h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; margin: 0; text-wrap: balance; }
 h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin: 0; }
 
@@ -312,7 +304,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 #backup-text-wrap { display: flex; flex-direction: column; gap: 8px; }
 #backup-text { font-family: var(--font-mono); font-size: 12px; }
 .sync { margin-top: 20px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Calendario */
 .cal-wrap {
@@ -395,13 +386,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   border-color: var(--accent);
   border-width: 2px;
 }
-.cal-day.has-concert {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-.cal-day.has-concert:hover {
-  filter: brightness(1.1);
-}
 .cal-day .day-num {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -411,32 +395,100 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   color: var(--accent);
   font-weight: 600;
 }
-.cal-day.has-concert .day-num {
-  color: var(--accent-fg);
+.cal-day .day-count {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  margin-top: 3px;
+  color: var(--accent);
   font-weight: 600;
 }
 .cal-day .day-preview {
   font-size: 9px;
-  margin-top: 3px;
+  margin-top: 2px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
   padding: 0 2px;
   text-align: center;
-}
-.cal-day.has-concert .day-preview {
-  color: var(--accent-fg);
-  opacity: 0.9;
-}
-.cal-day .day-count {
-  font-size: 10px;
-  font-family: var(--font-mono);
-  margin-top: 2px;
-  opacity: 0.7;
+  color: var(--muted);
 }
 
-/* Vista de concierto */
+/* Vista día (lista de conciertos) */
+.day-view {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 20px;
+}
+.day-view-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.day-view-header h2 { font-size: 1.5rem; }
+.day-view-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.day-concert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.day-concert-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.day-concert-item:hover {
+  border-color: var(--accent);
+  background: var(--track);
+}
+.day-concert-info { flex: 1 1 200px; min-width: 0; }
+.day-concert-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+.day-concert-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.day-concert-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.day-concert-actions .btn { min-height: 34px; font-size: 13px; }
+.day-limit {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px dashed var(--warn);
+  border-radius: 8px;
+  color: var(--warn);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Vista concierto */
 .concert-view {
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -453,19 +505,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
-.concert-view-header h2 {
-  font-size: 1.5rem;
-}
+.concert-view-header h2 { font-size: 1.5rem; }
 .concert-view-date {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--muted);
+  margin-top: 4px;
 }
-.concert-view-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+.concert-view-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* Modal */
 .modal-overlay {
@@ -508,17 +555,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
 <main class="page">
   <header>
-    <div class="eyebrow">Gestor de conciertos</div>
-    <h1><input class="site-name" id="site-name" type="text" maxlength="60" autocomplete="off" placeholder="Nombre de tu página" aria-label="Nombre de la página"></h1>
-    <p class="hint">Pulsa el título para cambiarle el nombre.</p>
+    <div class="eyebrow" id="header-eyebrow">Calendario</div>
+    <h1><span class="title-text" id="main-title">Calendario</span></h1>
+    <p class="hint" id="header-hint">Pulsa un día para ver o crear conciertos.</p>
   </header>
 
-  <nav class="tabs" aria-label="Vistas">
-    <a class="tab" id="tab-calendario" href="#calendario">Calendario</a>
-    <a class="tab" id="tab-concierto" href="#concierto" style="display:none;">Concierto</a>
-  </nav>
-
-  <!-- Vista Calendario -->
+  <!-- VISTA: CALENDARIO -->
   <section class="panel" id="panel-calendario">
     <div class="cal-wrap">
       <div class="cal-header">
@@ -534,10 +576,28 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
       </div>
       <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendario"></div>
     </div>
-    <p class="hint">Pulsa un día para crear o editar un concierto. Los días con concierto aparecen resaltados.</p>
+    <p class="hint">Pulsa un día para ver sus conciertos o crear uno nuevo (máximo 5 por día).</p>
   </section>
 
-  <!-- Vista Concierto -->
+  <!-- VISTA: DÍA (lista de conciertos) -->
+  <section class="panel" id="panel-dia" hidden>
+    <div class="day-view">
+      <div class="day-view-header">
+        <div>
+          <h2 id="dia-title"></h2>
+          <div class="day-view-date" id="dia-date"></div>
+        </div>
+        <div class="concert-view-actions">
+          <button class="btn btn-quiet" type="button" id="dia-back">← Volver al calendario</button>
+          <button class="btn btn-primary" type="button" id="dia-add">+ Nuevo concierto</button>
+        </div>
+      </div>
+      <ul class="day-concert-list" id="dia-list"></ul>
+      <div class="day-limit" id="dia-limit" hidden>Has alcanzado el máximo de 5 conciertos para este día.</div>
+    </div>
+  </section>
+
+  <!-- VISTA: CONCIERTO -->
   <section class="panel" id="panel-concierto" hidden>
     <div class="concert-view">
       <div class="concert-view-header">
@@ -546,7 +606,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
           <div class="concert-view-date" id="cv-date"></div>
         </div>
         <div class="concert-view-actions">
-          <button class="btn btn-quiet" type="button" id="cv-back">← Volver al calendario</button>
+          <button class="btn btn-quiet" type="button" id="cv-back">← Volver al día</button>
           <button class="btn btn-danger" type="button" id="cv-delete">Borrar concierto</button>
         </div>
       </div>
@@ -564,7 +624,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
       <section class="stats" id="cv-stats" aria-label="Resumen del concierto"></section>
 
-      <nav class="tabs" aria-label="Vistas del concierto" id="cv-tabs">
+      <nav class="tabs" aria-label="Vistas del concierto">
         <a class="tab" id="cv-tab-repertorio" href="#cv-repertorio">Repertorio</a>
         <a class="tab" id="cv-tab-programa" href="#cv-programa">Programa</a>
       </nav>
@@ -587,7 +647,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
             <label for="cv-add-goal">Objetivo de prácticas</label>
             <input id="cv-add-goal" type="number" min="1" max="999" step="1" value="20">
           </div>
-          <button class="btn btn-primary" type="submit" id="cv-add-btn">Añadir obra</button>
+          <button class="btn btn-primary" type="submit">Añadir obra</button>
         </form>
 
         <div class="filters" id="cv-filters" role="group" aria-label="Filtrar por estado"></div>
@@ -630,7 +690,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     <h3 id="modal-create-title">Nuevo concierto</h3>
     <div class="field">
       <label for="modal-create-name">Nombre del concierto</label>
-      <input id="modal-create-name" type="text" maxlength="80" autocomplete="off" placeholder="Ej: Concierto en el auditorio">
+      <input id="modal-create-name" type="text" maxlength="80" autocomplete="off" placeholder="Ej: Boda de Manuel">
     </div>
     <div class="field">
       <label for="modal-create-time">Hora de inicio</label>
@@ -647,11 +707,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 (function () {
   'use strict';
 
-  var LS_KEY = 'alonso-conciertos-v2';
+  var LS_KEY = 'alonso-conciertos-v3';
   var DEFAULT_SITE = 'Preparación de conciertos';
+  var MAX_CONCERTS_PER_DAY = 5;
   var STATUS = [['leyendo', 'Leyendo'], ['trabajando', 'Trabajando'], ['casi', 'Casi lista'], ['listo', 'Lista']];
   var MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-  var WEEKDAYS_SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+  var WEEKDAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  var WEEKDAYS_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
   function statusLabel(s) {
     for (var i = 0; i < STATUS.length; i++) if (STATUS[i][0] === s) return STATUS[i][1];
@@ -665,7 +727,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
   }
   function dayDiff(a, b) { return Math.round((a - b) / 86400000); }
-  function uid() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function uid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function clockToMin(t) {
     var m = /^(\d{2}):(\d{2})$/.exec(t || '');
     return m ? (+m[1]) * 60 + (+m[2]) : 19 * 60;
@@ -689,6 +751,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
   function seedConcert() {
     return {
+      id: uid(),
       name: 'Nuevo concierto',
       time: '19:00',
       breakAfter: null,
@@ -699,6 +762,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
   function normalizeConcert(c) {
     c = c || seedConcert();
+    if (!c.id) c.id = uid();
     c.name = typeof c.name === 'string' ? c.name : 'Nuevo concierto';
     c.time = /^\d{2}:\d{2}$/.test(c.time) ? c.time : '19:00';
     c.pieces = (Array.isArray(c.pieces) ? c.pieces : []).map(function (p) {
@@ -731,9 +795,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     var s = JSON.parse(JSON.stringify(d || {}));
     s.siteName = typeof s.siteName === 'string' ? s.siteName : DEFAULT_SITE;
     s.concerts = (s.concerts && typeof s.concerts === 'object') ? s.concerts : {};
-    // Normalizar cada concierto
     Object.keys(s.concerts).forEach(function (date) {
-      s.concerts[date] = normalizeConcert(s.concerts[date]);
+      var arr = Array.isArray(s.concerts[date]) ? s.concerts[date] : [s.concerts[date]];
+      s.concerts[date] = arr.map(normalizeConcert);
     });
     return s;
   }
@@ -748,7 +812,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
   var state = loadLocal() || normalize(seed());
   var calState = { year: new Date().getFullYear(), month: new Date().getMonth() };
-  var currentConcertDate = null;
+  var currentDay = null;
+  var currentConcertId = null;
   var cvUI = { filter: 'todas', editing: null, confirm: null };
 
   function $(id) { return document.getElementById(id); }
@@ -785,9 +850,26 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     setSync('Guardado en este navegador.');
   }
 
-  function getCurrentConcert() {
-    if (!currentConcertDate) return null;
-    return state.concerts[currentConcertDate] || null;
+  function getConcertsForDay(dateKey) {
+    return state.concerts[dateKey] || [];
+  }
+
+  function findConcert(concertId) {
+    var dates = Object.keys(state.concerts);
+    for (var i = 0; i < dates.length; i++) {
+      var arr = state.concerts[dates[i]];
+      for (var j = 0; j < arr.length; j++) {
+        if (arr[j].id === concertId) return { date: dates[i], concert: arr[j] };
+      }
+    }
+    return null;
+  }
+
+  function updateHeader(view, title, hint) {
+    $('header-eyebrow').textContent = view;
+    $('main-title').textContent = title;
+    $('header-hint').textContent = hint;
+    document.title = (title || DEFAULT_SITE) + ' · ' + DEFAULT_SITE;
   }
 
   /* ========== CALENDARIO ========== */
@@ -812,25 +894,27 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     for (var d = 1; d <= daysInMonth; d++) {
       var dateKey = year + '-' + pad(month + 1) + '-' + pad(d);
       var isToday = dateKey === todayStr;
-      var concert = state.concerts[dateKey];
-      var hasConcert = !!concert;
+      var concerts = getConcertsForDay(dateKey);
+      var count = concerts.length;
 
       var classes = 'cal-day';
       if (isToday) classes += ' today';
-      if (hasConcert) classes += ' has-concert';
 
       var children = [h('div', { class: 'day-num', text: String(d) })];
-      if (hasConcert) {
-        var pieceCount = concert.pieces.length;
-        children.push(h('div', { class: 'day-preview', text: concert.name }));
-        children.push(h('div', { class: 'day-count', text: pieceCount + (pieceCount === 1 ? ' obra' : ' obras') }));
+      if (count > 0) {
+        children.push(h('div', { class: 'day-count', text: count + (count === 1 ? ' concierto' : ' conciertos') }));
+        if (count === 1) {
+          children.push(h('div', { class: 'day-preview', text: concerts[0].name }));
+        } else {
+          children.push(h('div', { class: 'day-preview', text: 'Ver lista →' }));
+        }
       }
 
       grid.append(h('div', {
         class: classes,
         role: 'button',
         tabindex: '0',
-        'aria-label': (isToday ? 'Hoy, ' : '') + d + ' de ' + MONTHS[month] + (hasConcert ? '. Concierto: ' + concert.name : '. Sin concierto.'),
+        'aria-label': (isToday ? 'Hoy, ' : '') + d + ' de ' + MONTHS[month] + (count > 0 ? '. ' + count + ' conciertos.' : '. Sin conciertos.'),
         'data-date': dateKey,
         onclick: function (e) { openDay(e.currentTarget.getAttribute('data-date')); },
         onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDay(e.currentTarget.getAttribute('data-date')); } }
@@ -839,22 +923,83 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   }
 
   function openDay(dateKey) {
-    if (state.concerts[dateKey]) {
-      // Ya existe concierto, abrirlo
-      openConcert(dateKey);
-    } else {
-      // No existe, mostrar modal para crear
-      openCreateModal(dateKey);
+    currentDay = dateKey;
+    currentConcertId = null;
+    var d = parseISO(dateKey);
+    $('dia-title').textContent = WEEKDAYS[d.getDay()];
+    $('dia-date').textContent = d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear();
+    renderDayConcerts();
+    updateHeader('Día', WEEKDAYS[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()], 'Conciertos programados para este día.');
+    showView('dia');
+  }
+
+  function renderDayConcerts() {
+    var list = $('dia-list');
+    list.textContent = '';
+    var concerts = getConcertsForDay(currentDay);
+    $('dia-limit').hidden = concerts.length < MAX_CONCERTS_PER_DAY;
+    $('dia-add').disabled = concerts.length >= MAX_CONCERTS_PER_DAY;
+
+    if (concerts.length === 0) {
+      list.append(h('li', { class: 'empty', text: 'No hay conciertos para este día. Pulsa "+ Nuevo concierto" para crear el primero.' }));
+      return;
+    }
+
+    // Ordenar por hora
+    concerts.sort(function (a, b) { return clockToMin(a.time) - clockToMin(b.time); });
+
+    concerts.forEach(function (c) {
+      var pieceCount = c.pieces.length;
+      var readyCount = c.pieces.filter(function (p) { return p.status === 'listo'; }).length;
+      var item = h('li', { class: 'day-concert-item', onclick: function () { openConcert(c.id); } },
+        h('div', { class: 'day-concert-info' },
+          h('h3', { class: 'day-concert-name', text: c.name }),
+          h('div', { class: 'day-concert-meta', text: minToClock(clockToMin(c.time)) + ' · ' + pieceCount + (pieceCount === 1 ? ' obra' : ' obras') + (readyCount > 0 ? ' · ' + readyCount + ' listas' : '') })),
+        h('div', { class: 'day-concert-actions' },
+          h('button', { class: 'btn btn-primary', type: 'button', text: 'Abrir', onclick: function (e) { e.stopPropagation(); openConcert(c.id); } }),
+          h('button', { class: 'btn btn-danger', type: 'button', text: 'Borrar', onclick: function (e) {
+            e.stopPropagation();
+            if (confirm('¿Borrar el concierto "' + c.name + '" y todas sus obras?')) {
+              deleteConcertById(c.id);
+            }
+          } }))
+      );
+      list.append(item);
+    });
+  }
+
+  function deleteConcertById(concertId) {
+    var dates = Object.keys(state.concerts);
+    for (var i = 0; i < dates.length; i++) {
+      var arr = state.concerts[dates[i]];
+      for (var j = 0; j < arr.length; j++) {
+        if (arr[j].id === concertId) {
+          arr.splice(j, 1);
+          if (arr.length === 0) delete state.concerts[dates[i]];
+          persist();
+          if (currentConcertId === concertId) {
+            currentConcertId = null;
+          }
+          renderCalendar();
+          if (currentDay) renderDayConcerts();
+          return;
+        }
+      }
     }
   }
 
-  function openCreateModal(dateKey) {
-    var d = parseISO(dateKey);
-    var dayName = WEEKDAYS_SHORT[(d.getDay() + 6) % 7];
-    $('modal-create-title').textContent = 'Concierto el ' + dayName + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()];
+  /* Modal crear */
+  function openCreateModal() {
+    if (!currentDay) return;
+    var concerts = getConcertsForDay(currentDay);
+    if (concerts.length >= MAX_CONCERTS_PER_DAY) {
+      alert('Ya tienes 5 conciertos para este día. Borra uno para crear otro.');
+      return;
+    }
+    var d = parseISO(currentDay);
+    $('modal-create-title').textContent = 'Concierto el ' + WEEKDAYS_SHORT[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' de ' + MONTHS[d.getMonth()];
     $('modal-create-name').value = '';
     $('modal-create-time').value = '19:00';
-    $('modal-create').dataset.date = dateKey;
     $('modal-create').classList.add('active');
     setTimeout(function () { $('modal-create-name').focus(); }, 50);
   }
@@ -864,57 +1009,62 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   }
 
   function saveCreateConcert() {
-    var dateKey = $('modal-create').dataset.date;
     var name = $('modal-create-name').value.trim();
     var time = $('modal-create-time').value || '19:00';
     if (!name) { $('modal-create-name').focus(); return; }
-    state.concerts[dateKey] = normalizeConcert({ name: name, time: time, pieces: [] });
+    if (!state.concerts[currentDay]) state.concerts[currentDay] = [];
+    var newConcert = normalizeConcert({ name: name, time: time, pieces: [] });
+    state.concerts[currentDay].push(newConcert);
     persist();
     closeCreateModal();
     renderCalendar();
-    openConcert(dateKey);
+    renderDayConcerts();
+    openConcert(newConcert.id);
   }
 
   /* ========== VISTA CONCIERTO ========== */
-  function openConcert(dateKey) {
-    currentConcertDate = dateKey;
-    var concert = state.concerts[dateKey];
-    if (!concert) return;
-
-    var d = parseISO(dateKey);
-    var dayName = WEEKDAYS_SHORT[(d.getDay() + 6) % 7];
+  function openConcert(concertId) {
+    var found = findConcert(concertId);
+    if (!found) return;
+    currentConcertId = concertId;
+    currentDay = found.date;
+    var concert = found.concert;
+    var d = parseISO(found.date);
 
     $('cv-name').textContent = concert.name;
-    $('cv-date').textContent = dayName + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' de ' + d.getFullYear();
+    $('cv-date').textContent = WEEKDAYS[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + ' · ' + minToClock(clockToMin(concert.time));
     $('cv-edit-name').value = concert.name;
     $('cv-edit-time').value = concert.time;
 
-    $('tab-concierto').style.display = '';
-    $('tab-calendario').style.display = '';
-
-    location.hash = '#concierto';
-    route();
+    updateHeader('Concierto', concert.name, 'Preparando: ' + concert.name + ' · ' + d.getDate() + ' de ' + MONTHS[d.getMonth()]);
+    showView('concierto');
   }
 
   function closeConcert() {
-    currentConcertDate = null;
+    currentConcertId = null;
     cvUI = { filter: 'todas', editing: null, confirm: null };
-    location.hash = '#calendario';
-    route();
+    if (currentDay) openDay(currentDay);
+    else showView('calendario');
   }
 
-  function deleteConcert() {
-    if (!currentConcertDate) return;
-    if (!confirm('¿Seguro que quieres borrar este concierto y todas sus obras?')) return;
-    delete state.concerts[currentConcertDate];
-    persist();
+  function deleteCurrentConcert() {
+    if (!currentConcertId) return;
+    var found = findConcert(currentConcertId);
+    if (!found) return;
+    if (!confirm('¿Seguro que quieres borrar "' + found.concert.name + '" y todas sus obras?')) return;
+    deleteConcertById(currentConcertId);
     closeConcert();
-    renderCalendar();
   }
 
   /* Acciones del concierto actual */
+  function cvGetConcert() {
+    if (!currentConcertId) return null;
+    var found = findConcert(currentConcertId);
+    return found ? found.concert : null;
+  }
+
   function cvById(id) {
-    var c = getCurrentConcert();
+    var c = cvGetConcert();
     if (!c) return null;
     for (var i = 0; i < c.pieces.length; i++) if (c.pieces[i].id === id) return c.pieces[i];
     return null;
@@ -930,19 +1080,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   function cvToggleProgram(id, on) {
     var p = cvById(id); if (!p) return;
     p.inProgram = on;
-    var c = getCurrentConcert();
+    var c = cvGetConcert();
     if (c && !on && c.breakAfter === id) c.breakAfter = null;
     persist(); renderConcert();
   }
   function cvRemovePiece(id) {
-    var c = getCurrentConcert(); if (!c) return;
+    var c = cvGetConcert(); if (!c) return;
     c.pieces = c.pieces.filter(function (p) { return p.id !== id; });
     if (c.breakAfter === id) c.breakAfter = null;
     cvUI.confirm = null; cvUI.editing = null;
     persist(); renderConcert();
   }
   function cvMoveIn(id, dir, pred) {
-    var c = getCurrentConcert(); if (!c) return;
+    var c = cvGetConcert(); if (!c) return;
     var idx = [];
     c.pieces.forEach(function (p, i) { if (pred(p)) idx.push(i); });
     var pos = -1;
@@ -957,7 +1107,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   function cvMove(id, dir) { cvMoveIn(id, dir, function (p) { return p.inProgram; }); }
   function cvVisible(p) { return cvUI.filter === 'todas' || p.status === cvUI.filter; }
   function cvReorderTo(dragId, targetId) {
-    var c = getCurrentConcert(); if (!c) return;
+    var c = cvGetConcert(); if (!c) return;
     var idx = [];
     c.pieces.forEach(function (p, i) { if (p.inProgram) idx.push(i); });
     var list = idx.map(function (i) { return c.pieces[i]; });
@@ -970,7 +1120,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     persist(); renderConcert();
   }
 
-  /* Render concierto */
   function cvBar(pct, good) {
     return h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(pct) },
       h('span', { class: 'fill' + (good ? ' good' : ''), style: 'width:' + Math.max(0, Math.min(100, pct)) + '%' }));
@@ -981,13 +1130,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   }
 
   function cvBreakActive() {
-    var c = getCurrentConcert();
+    var c = cvGetConcert();
     if (!c) return false;
     return !!c.breakAfter && c.pieces.filter(function (p) { return p.inProgram; }).some(function (p) { return p.id === c.breakAfter; });
   }
 
   function renderCvStats() {
-    var c = getCurrentConcert();
+    var c = cvGetConcert();
     var box = $('cv-stats'); box.textContent = '';
     if (!c) return;
 
@@ -1015,7 +1164,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   }
 
   function renderCvFilters() {
-    var c = getCurrentConcert();
+    var c = cvGetConcert();
     var box = $('cv-filters'); box.textContent = '';
     if (!c) return;
     var defs = [['todas', 'Todas']].concat(STATUS);
@@ -1034,7 +1183,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     var pct = Math.min(p.count / p.goal, 1) * 100;
     var done = p.count >= p.goal;
 
-    var statusSel = h('select', { id: 'cv-st-' + p.id, 'aria-label': 'Estado de ' + p.title, onchange: function (e) { cvSetStatus(p.id, e.target.value); } },
+    var statusSel = h('select', { 'aria-label': 'Estado de ' + p.title, onchange: function (e) { cvSetStatus(p.id, e.target.value); } },
       STATUS.map(function (s) { return h('option', { value: s[0], text: s[1], selected: s[0] === p.status }); }));
 
     var del = cvUI.confirm === p.id
@@ -1058,25 +1207,25 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
       p.notes ? h('p', { class: 'piece-note', text: p.notes }) : null,
       h('div', { class: 'actions' },
         h('button', { class: 'btn btn-primary', type: 'button', text: '+1 práctica', onclick: function () { cvPractice(p.id, 1); } }),
-        h('button', { class: 'btn', type: 'button', text: '−1', 'aria-label': 'Quitar una práctica de ' + p.title, disabled: p.count === 0, onclick: function () { cvPractice(p.id, -1); } }),
+        h('button', { class: 'btn', type: 'button', text: '−1', disabled: p.count === 0, onclick: function () { cvPractice(p.id, -1); } }),
         statusSel,
         h('label', { class: 'check' },
-          h('input', { type: 'checkbox', id: 'cv-pg-' + p.id, checked: p.inProgram, onchange: function (e) { cvToggleProgram(p.id, e.target.checked); } }),
+          h('input', { type: 'checkbox', checked: p.inProgram, onchange: function (e) { cvToggleProgram(p.id, e.target.checked); } }),
           'En el programa'),
         h('span', { class: 'spacer' }),
-        h('button', { class: 'btn btn-quiet', type: 'button', text: '↑', 'aria-label': 'Subir ' + p.title, disabled: i === 0, onclick: function () { cvMoveIn(p.id, -1, cvVisible); } }),
-        h('button', { class: 'btn btn-quiet', type: 'button', text: '↓', 'aria-label': 'Bajar ' + p.title, disabled: i === n - 1, onclick: function () { cvMoveIn(p.id, 1, cvVisible); } }),
+        h('button', { class: 'btn btn-quiet', type: 'button', text: '↑', disabled: i === 0, onclick: function () { cvMoveIn(p.id, -1, cvVisible); } }),
+        h('button', { class: 'btn btn-quiet', type: 'button', text: '↓', disabled: i === n - 1, onclick: function () { cvMoveIn(p.id, 1, cvVisible); } }),
         h('button', { class: 'btn btn-quiet', type: 'button', text: 'Editar', onclick: function () { cvUI.editing = p.id; cvUI.confirm = null; renderCvRep(); } }),
         del));
   }
 
   function cvEditCard(p) {
-    var iT = h('input', { id: 'cv-ed-title-' + p.id, type: 'text', maxLength: 120, value: p.title });
-    var iC = h('input', { id: 'cv-ed-comp-' + p.id, type: 'text', maxLength: 80, value: p.composer });
-    var iM = h('input', { id: 'cv-ed-min-' + p.id, type: 'number', min: 0, max: 240, step: 1, value: p.minutes });
-    var iG = h('input', { id: 'cv-ed-goal-' + p.id, type: 'number', min: 1, max: 999, step: 1, value: p.goal });
-    var iN = h('input', { id: 'cv-ed-count-' + p.id, type: 'number', min: 0, max: 9999, step: 1, value: p.count });
-    var iNotes = h('textarea', { id: 'cv-ed-notes-' + p.id, rows: 3, maxLength: 400, value: p.notes });
+    var iT = h('input', { type: 'text', maxLength: 120, value: p.title });
+    var iC = h('input', { type: 'text', maxLength: 80, value: p.composer });
+    var iM = h('input', { type: 'number', min: 0, max: 240, step: 1, value: p.minutes });
+    var iG = h('input', { type: 'number', min: 1, max: 999, step: 1, value: p.goal });
+    var iN = h('input', { type: 'number', min: 0, max: 9999, step: 1, value: p.count });
+    var iNotes = h('textarea', { rows: 3, maxLength: 400, value: p.notes });
     function save() {
       var t = iT.value.trim();
       if (!t) { iT.focus(); return; }
@@ -1091,19 +1240,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     }
     return h('li', { class: 'piece' },
       h('div', { class: 'edit' },
-        cvField('Obra', 'cv-ed-title-' + p.id, iT, 'wide'),
-        cvField('Compositor', 'cv-ed-comp-' + p.id, iC),
-        cvField('Duración (min)', 'cv-ed-min-' + p.id, iM),
-        cvField('Objetivo de prácticas', 'cv-ed-goal-' + p.id, iG),
-        cvField('Prácticas hechas', 'cv-ed-count-' + p.id, iN),
-        cvField('Notas', 'cv-ed-notes-' + p.id, iNotes, 'wide')),
+        cvField('Obra', '', iT, 'wide'),
+        cvField('Compositor', '', iC),
+        cvField('Duración (min)', '', iM),
+        cvField('Objetivo de prácticas', '', iG),
+        cvField('Prácticas hechas', '', iN),
+        cvField('Notas', '', iNotes, 'wide')),
       h('div', { class: 'actions' },
         h('button', { class: 'btn btn-primary', type: 'button', text: 'Guardar', onclick: save }),
         h('button', { class: 'btn', type: 'button', text: 'Cancelar', onclick: function () { cvUI.editing = null; renderCvRep(); } })));
   }
 
   function renderCvRep() {
-    var c = getCurrentConcert();
+    var c = cvGetConcert();
     var list = $('cv-rep-list'); list.textContent = '';
     if (!c) {
       list.append(h('li', { class: 'empty', text: 'No hay concierto seleccionado.' }));
@@ -1123,7 +1272,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   }
 
   function renderCvProg() {
-    var c = getCurrentConcert();
+    var c = cvGetConcert();
     var setup = $('cv-setup'); setup.textContent = '';
     var ol = $('cv-programme'); ol.textContent = '';
     var end = $('cv-end'); end.textContent = '';
@@ -1133,13 +1282,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 
     var prog = c.pieces.filter(function (p) { return p.inProgram; });
 
-    var sel = h('select', { id: 'cv-break-after', onchange: function (e) { c.breakAfter = e.target.value || null; persist(); renderConcert(); } },
+    var sel = h('select', { onchange: function (e) { c.breakAfter = e.target.value || null; persist(); renderConcert(); } },
       h('option', { value: '', text: 'Sin pausa', selected: !cvBreakActive() }),
       prog.slice(0, -1).map(function (p) { return h('option', { value: p.id, text: 'Después de «' + p.title + '»', selected: cvBreakActive() && c.breakAfter === p.id }); }));
-    var mn = h('input', { id: 'cv-break-min', type: 'number', min: 0, max: 60, step: 1, value: c.breakMin, onchange: function (e) {
+    var mn = h('input', { type: 'number', min: 0, max: 60, step: 1, value: c.breakMin, onchange: function (e) {
       c.breakMin = Math.max(0, Math.min(60, Math.round(+e.target.value || 0))); persist(); renderConcert();
     } });
-    setup.append(cvField('Pausa', 'cv-break-after', sel, 'grow'), cvField('Minutos de pausa', 'cv-break-min', mn));
+    setup.append(cvField('Pausa', '', sel, 'grow'), cvField('Minutos de pausa', '', mn));
 
     var clock = clockToMin(c.time);
     if (!prog.length) {
@@ -1164,8 +1313,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
             h('span', { class: 'mono', text: p.count + '/' + p.goal + ' prácticas' })),
           cvBar(pct, p.count >= p.goal)),
         h('div', { class: 'slot-move' },
-          h('button', { class: 'btn', type: 'button', text: '↑', 'aria-label': 'Subir ' + p.title, disabled: i === 0, onclick: function () { cvMove(p.id, -1); } }),
-          h('button', { class: 'btn', type: 'button', text: '↓', 'aria-label': 'Bajar ' + p.title, disabled: i === prog.length - 1, onclick: function () { cvMove(p.id, 1); } }))));
+          h('button', { class: 'btn', type: 'button', text: '↑', disabled: i === 0, onclick: function () { cvMove(p.id, -1); } }),
+          h('button', { class: 'btn', type: 'button', text: '↓', disabled: i === prog.length - 1, onclick: function () { cvMove(p.id, 1); } }))));
       clock += p.minutes;
       if (cvBreakActive() && c.breakAfter === p.id && c.breakMin > 0) {
         ol.append(h('li', { class: 'slot pause' },
@@ -1196,39 +1345,43 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   }
 
   function renderConcert() {
-    var c = getCurrentConcert();
+    var c = cvGetConcert();
     if (!c) return;
     renderCvStats();
     renderCvRep();
     renderCvProg();
   }
 
-  function render() {
-    renderCalendar();
-  }
-
-  function updateTitle() {
-    document.title = (state.siteName || '').trim() || DEFAULT_SITE;
-  }
-
-  function route() {
-    var view = 'calendario';
-    if (location.hash === '#concierto' && currentConcertDate) view = 'concierto';
+  /* Navegación de vistas */
+  function showView(view) {
     $('panel-calendario').hidden = view !== 'calendario';
+    $('panel-dia').hidden = view !== 'dia';
     $('panel-concierto').hidden = view !== 'concierto';
     if (view === 'concierto') {
-      $('tab-concierto').setAttribute('aria-current', 'page');
-      $('tab-calendario').removeAttribute('aria-current');
-      renderConcert();
+      $('cv-tab-repertorio').setAttribute('aria-current', 'page');
+      $('cv-tab-programa').removeAttribute('aria-current');
+      $('cv-panel-repertorio').hidden = false;
+      $('cv-panel-programa').hidden = true;
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* Routing concierto tabs */
+  function routeCvTabs() {
+    if ($('panel-concierto').hidden) return;
+    var view = location.hash === '#cv-programa' ? 'programa' : 'repertorio';
+    $('cv-panel-repertorio').hidden = view !== 'repertorio';
+    $('cv-panel-programa').hidden = view !== 'programa';
+    if (view === 'programa') {
+      $('cv-tab-programa').setAttribute('aria-current', 'page');
+      $('cv-tab-repertorio').removeAttribute('aria-current');
     } else {
-      $('tab-calendario').setAttribute('aria-current', 'page');
-      $('tab-concierto').removeAttribute('aria-current');
+      $('cv-tab-repertorio').setAttribute('aria-current', 'page');
+      $('cv-tab-programa').removeAttribute('aria-current');
     }
   }
 
   /* Wiring */
-  $('site-name').addEventListener('input', function (e) { state.siteName = e.target.value; persist(); updateTitle(); });
-
   $('cal-prev').addEventListener('click', function () {
     calState.month--;
     if (calState.month < 0) { calState.month = 11; calState.year--; }
@@ -1246,29 +1399,33 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     renderCalendar();
   });
 
-  $('modal-create-cancel').addEventListener('click', closeCreateModal);
-  $('modal-create-save').addEventListener('click', saveCreateConcert);
-  $('modal-create').addEventListener('click', function (e) {
-    if (e.target === $('modal-create')) closeCreateModal();
+  $('dia-back').addEventListener('click', function () {
+    currentDay = null;
+    currentConcertId = null;
+    updateHeader('Calendario', 'Calendario', 'Pulsa un día para ver o crear conciertos.');
+    showView('calendario');
   });
+  $('dia-add').addEventListener('click', openCreateModal);
 
   $('cv-back').addEventListener('click', closeConcert);
-  $('cv-delete').addEventListener('click', deleteConcert);
+  $('cv-delete').addEventListener('click', deleteCurrentConcert);
   $('cv-edit-name').addEventListener('input', function (e) {
-    var c = getCurrentConcert(); if (!c) return;
+    var c = cvGetConcert(); if (!c) return;
     c.name = e.target.value;
     $('cv-name').textContent = c.name;
-    persist(); renderCalendar();
+    updateHeader('Concierto', c.name || 'Sin nombre', 'Preparando concierto');
+    persist();
+    if (currentDay) renderDayConcerts();
   });
   $('cv-edit-time').addEventListener('change', function (e) {
-    var c = getCurrentConcert(); if (!c) return;
+    var c = cvGetConcert(); if (!c) return;
     c.time = e.target.value || '19:00';
     persist(); renderConcert();
   });
 
   $('cv-add-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var c = getCurrentConcert(); if (!c) return;
+    var c = cvGetConcert(); if (!c) return;
     var t = $('cv-add-title').value.trim();
     if (!t) { $('cv-add-title').focus(); return; }
     c.pieces.push({
@@ -1287,6 +1444,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
     $('cv-add-composer').value = '';
     persist(); renderConcert();
     $('cv-add-title').focus();
+  });
+
+  $('cv-tab-repertorio').addEventListener('click', function (e) {
+    e.preventDefault();
+    location.hash = '#cv-repertorio';
+  });
+  $('cv-tab-programa').addEventListener('click', function (e) {
+    e.preventDefault();
+    location.hash = '#cv-programa';
   });
 
   var dragId = null;
@@ -1319,7 +1485,17 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   });
   progEl.addEventListener('dragend', function () { dragId = null; clearMarks(); });
 
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', routeCvTabs);
+
+  /* Modal */
+  $('modal-create-cancel').addEventListener('click', closeCreateModal);
+  $('modal-create-save').addEventListener('click', saveCreateConcert);
+  $('modal-create').addEventListener('click', function (e) {
+    if (e.target === $('modal-create')) closeCreateModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('modal-create').classList.contains('active')) closeCreateModal();
+  });
 
   /* Backup */
   function backupMsg(text, node) {
@@ -1332,7 +1508,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   function exportText() {
     return JSON.stringify({
       app: 'alonso-conciertos',
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       state: state
     }, null, 2);
@@ -1374,7 +1550,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
       if (!raw || typeof raw.concerts !== 'object') throw new Error('formato');
       state = normalize(raw);
       persist();
-      render();
+      renderCalendar();
       backupMsg('Copia restaurada correctamente.');
     } catch (err) {
       backupMsg('Esto no parece una copia válida.');
@@ -1382,9 +1558,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
   });
 
   /* Start */
-  updateTitle();
-  render();
-  route();
+  renderCalendar();
+  updateHeader('Calendario', 'Calendario', 'Pulsa un día para ver o crear conciertos.');
+  showView('calendario');
   setSync('Guardado en este navegador.');
 })();
 </script>
